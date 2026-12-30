@@ -1,0 +1,1164 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,longtable}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}{Question}
+\numberwithin{equation}{section}
+\makeatletter
+\def\@settitle{\begin{center}\baselineskip18\p@\relax\LARGE\bfseries\@title\end{center}}
+\makeatother
+\title{Holographic entropy inequalities are reversed on rank-two and Dicke states}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\hypersetup{pdftitle={Holographic entropy inequalities are reversed on rank-two and Dicke states},pdfauthor={Yitzchak Shmalo}}
+\raggedbottom
+\begin{document}
+\pagestyle{plain}
+\begin{abstract}
+A holographic entropy inequality is a linear inequality between entropies of unions of parties that holds for all minimal cuts in weighted graphs, and it is superbalanced if every Bell pair saturates it. We show that every superbalanced one holds with the opposite sign on all pure states whose reduced states have rank at most two, on all Dicke states, and on the states of a passive linear optical network with all input modes but one in the vacuum and that one in a photon-number state, a pure Gaussian state or a superposition of the vacuum and two photons. The entropy vectors of these states are nonnegative combinations of those of Greenberger--Horne--Zeilinger (GHZ) states. Such inequalities also pass the majorization test of Grimaldi, Headrick and Hubeny, their terms separating two given parties form a valid inequality, and no nonzero holographic entropy inequality is 3-balanced. For R\'enyi entropies the reversal on rank-two states holds exactly for orders in $(0,2\ln2]$. Up to an order slightly above one these entropy vectors are still combinations of those of GHZ states, and at order $63/50$ some are not.
+\end{abstract}
+\subjclass[2020]{81P17, 81P42, 81T35, 94A17, 05C21}
+\keywords{holographic entropy cone, monogamy of mutual information, GHZ states, Dicke states, majorization, R\'enyi entropy}
+\date{December 26, 2026}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\phantomsection\label{n:1}For a pure state of a system divided among parties, let $S(X)$ be the von Neumann entropy of the reduced state of the set of parties $X$. In a holographic state $S(X)$ is computed by a minimal surface \cite{RT}, and in the discrete form of this statement by a minimal cut in a weighted graph \cite[Section~3]{BNOSSW}. The linear inequalities between the numbers $S(X)$ that hold for every graph are the \emph{holographic entropy inequalities}. The first one beyond strong subadditivity is the monogamy of mutual information of Hayden, Headrick and Maloney \cite{HHM}: for three parties and their complement,
+\begin{equation}\label{eq:mmi}
+ S(AB)+S(AC)+S(BC)\ge S(A)+S(B)+S(C)+S(ABC).
+\end{equation}
+The inequalities for five parties were found by Bao et al.\ \cite{BNOSSW} and completed by Hern\'andez-Cuenca \cite{HC}. Infinite families are known \cite{BNOSSW,CLY,CSWZ}. For six parties Hern\'andez-Cuenca, Hubeny and Jia listed 1877 inequalities up to relabelling of the parties \cite{HHJ}, and the public catalogue \cite{HECdata} now holds 88161.
+
+Quantum states need not obey these inequalities. A Greenberger--Horne--Zeilinger (GHZ) state violates \eqref{eq:mmi}, and so does the four-qubit W state, as is shown below. How often states of a few qubits violate \eqref{eq:mmi} was studied by Rangamani and Rota \cite{RR} and by Rota \cite{Rota}. This paper is about a stronger statement: on large families of states the inequalities hold with the sign reversed, all of them at once.
+
+\phantomsection\label{n:2}We write $\Omega$ for the set of parties of a pure state, $\Omega=\{A_1,\dots,A_N,O\}$, where $O$ is the party usually called the purifier, so that $S(X)=S(\Omega\setminus X)$. An inequality is \emph{balanced} if each $A_i$ occurs equally often on the two sides, and \emph{superbalanced} if it stays balanced for every choice of the purifier \cite[Section~3.1]{HHR}; equivalently, every Bell pair between two parties saturates it. It is known that the inequalities which are not saturated by Bell pairs include subadditivity and, by a recent work of Ju and Czech \cite{JC}, also some facets of the holographic entropy cone with more parties. The theorems below are for superbalanced inequalities. We write an inequality as $Q(S)\ge0$, where
+\begin{equation}\label{eq:Q}
+ Q(S)=\sum_{i}\alpha_iS(L_i)-\sum_j\beta_jS(R_j),\qquad\alpha_i,\beta_j>0 .
+\end{equation}
+
+\begin{theorem}\label{thm:intro-rev}
+Let $Q\ge0$ be a superbalanced holographic entropy inequality. Then $Q(S)\le0$ if $S$ is the entropy vector of any of the following pure states:
+\begin{enumerate}
+\item\label{it:rank} a state all of whose reduced states have rank at most two;
+\item\label{it:dicke} a Dicke state, with any local dimension and with any distribution of the particles among the parties;
+\item\label{it:light} a state of a passive linear optical network, with its output modes distributed among the parties, one input mode in a photon-number state, in a pure Gaussian state, or in a superposition $a|0\rangle+b|2\rangle$, and the other input modes in the vacuum.
+\end{enumerate}
+In all these cases $S$ is a nonnegative combination of the entropy vectors of GHZ states. Conversely, a holographic entropy inequality that satisfies $Q(S)\le0$ on all states of type~(\ref{it:rank}) is superbalanced.
+\end{theorem}
+
+In words: on these states an inequality that expresses a constraint of holography is violated or saturated, and it is never satisfied strictly. The reason is that their entropies are those of a random GHZ state. Here is the smallest example. Let $S$ be the entropy vector of the four-qubit W state, so $S(A)=h(1/4)$ and $S(AB)=\ln2$, where $h(t)=-t\ln t-(1-t)\ln(1-t)$. Let $g_e(X)$ be $1$ if $X$ contains some but not all parties of $e$ and $0$ otherwise; this is the entropy vector, in units of $\ln2$, of a GHZ state shared by the parties of $e$. Then
+\[
+ S=\frac{c_2}6\sum_{|e|=2}g_e+\frac{c_3}4\sum_{|e|=3}g_e+c_4\,g_{ABCD},\qquad c_2=\ln\frac{32768}{19683},\ \ c_3=\ln\frac{19683}{16384},\ \ c_4=\ln\frac{32}{27},
+\]
+with all three weights positive. Indeed, $S(A)=\tfrac12c_2+\tfrac34c_3+c_4$ and $S(AB)=\tfrac23c_2+c_3+c_4$, and by symmetry these two values determine $S$. Inequality \eqref{eq:mmi} is saturated by the first two sums and reversed by the last term, so its left side minus its right side is $-c_4=-\ln\frac{32}{27}$.
+
+Since GHZ states are stabilizer states, every linear inequality that holds for all stabilizer states, such as Ingleton's inequality \cite{LMRW}, also holds for the states of the theorem (Corollary~\ref{cor:stab}). Part~(\ref{it:rank}) covers generalized GHZ states, superpositions of two arbitrary product states, and the weighted W states. Part~(\ref{it:dicke}) covers in particular every Dicke state of qubits, with each party holding any number of qubits. Munizzi and Schnitzer observed that the entropy vectors of Dicke states of at most five qubits lie in the stabilizer cone and noted that larger systems need the stabilizer cones of more parties \cite[Observation~1]{MS}; the theorem gives it for all sizes. Entropy cones of W states were studied by Schnitzer \cite{Sch}.
+
+On the holographic side the proof uses very little. It needs one family of star graphs, which gives the majorization test.
+
+\begin{theorem}\label{thm:intro-holo}
+Let $Q\ge0$ be a superbalanced holographic entropy inequality, $Q\ne0$, and let $p$ be a party.
+\begin{enumerate}
+\item\label{it:maj} For every other party $q$, $Q$ passes the majorization test for the pair $(p,q)$, in the sense of \cite{GHH}.
+\item\label{it:restr} For every other party $q$, the sum of those terms of \eqref{eq:Q} whose sets contain exactly one of $p$ and $q$ is again a valid holographic entropy inequality.
+\item\label{it:four} There are three further parties $q,r,s$ such that $Q$ is strictly negative on the GHZ state of $p,q,r,s$.
+\end{enumerate}
+\end{theorem}
+
+Parts~(\ref{it:maj}) and~(\ref{it:restr}) are Conjectures~1 and~3 of Grimaldi, Headrick and Hubeny \cite{GHH}. Both were proved for inequalities that have a contraction map \cite{GHHS,CFWX}. Grimaldi, Headrick, Hubeny and Shteyner have since shown that integral contraction maps do not certify every holographic inequality while real ones do \cite{GGHS}. They also announce there a forthcoming paper that extends the results of \cite{GHHS} to real contraction maps; with their theorem that every holographic inequality has such a map, this would settle both conjectures. The proofs here are different: they use neither kind of map, only two graphs, and they give strictness on GHZ states. Part~(\ref{it:four}) answers a question of He, Hubeny and Rangamani \cite[Section~4]{HHR}, who noted that none of the inequalities for five parties is $3$-balanced and asked whether this holds in general, or whether some classes of holographic inequalities are $R$-balanced for an $R\ge3$.
+
+\begin{corollary}\label{cor:intro-3bal}
+No nonzero holographic entropy inequality is $3$-balanced.
+\end{corollary}
+
+Hence none is $R$-balanced for any $R\ge3$. Hubeny and Liu \cite[Section~6]{HL} observed this for every inequality that can be written in the tripartite form, and they conjecture that every superbalanced holographic inequality can be so written; for primitive inequalities this is also Conjecture~5 of \cite{GHH}.
+
+For other entropies the reversal can fail, and we find where it does.
+
+\begin{theorem}\label{thm:intro-renyi}
+Let \phantomsection\label{n:26}$S_\alpha$ be the R\'enyi and $T_q$ the Tsallis entropy vector of a pure state all of whose reduced states have rank at most two.
+\begin{enumerate}
+\item\label{it:renyi} For $\alpha>0$, $Q(S_\alpha)\le0$ holds for all superbalanced inequalities $Q\ge0$ and all such states if and only if $\alpha\le 2\ln2$.
+\item For $q>0$, $Q(T_q)\le0$ holds for all superbalanced inequalities $Q\ge0$ and all such states if and only if $q\in(0,2]\cup[3,\infty)$.
+\end{enumerate}
+\end{theorem}
+
+The number $2\ln2$ in part~(\ref{it:renyi}) is sharp because of the toric inequalities of Czech, Liu and Yu \cite{CLY} on W states of many parties.
+
+The proof of part~(\ref{it:renyi}) goes through convexity and does not use GHZ states. For orders close to one they are there nevertheless.
+
+\begin{theorem}\label{thm:window}
+There is a number \phantomsection\label{n:35}$\alpha_0>1$ such that for every $\alpha\in(0,\alpha_0]$ the R\'enyi entropy vector of every pure state all of whose reduced states have rank at most two is a nonnegative combination of entropy vectors of GHZ states. This fails for $\alpha=63/50$ and for every $\alpha>(\sqrt{13}-1)/2$, already on W states of many qubits.
+\end{theorem}
+
+For general states, R\'enyi entropies of an order $\alpha\ne0,1$ obey no linear inequality besides nonnegativity, as Linden, Mosonyi and Winter proved \cite{LMW}. On states of rank two they obey, for $\alpha\le\alpha_0$, every linear inequality that holds for GHZ states. The number $(\sqrt{13}-1)/2$ has appeared before: it is the largest order for which Song et al.\ use that the R\'enyi entropy of a qubit is subadditive in the squared concurrence \cite[Lemma~2]{SZYZ}, in their polygamy inequalities for R\'enyi entanglement of assistance.
+
+\subsection*{Relation to other work}
+That reversed forms of \eqref{eq:mmi} occur for particular states is well known: see \cite{RR,Rota} for W and GHZ-type states and \cite{BKCMR} for a recent proof that entanglement of purely GHZ type cannot occur in holography. The average of an entropy vector over all relabellings of the parties was studied in \cite{CS,CSWZ}; the inequality $\sum_i\alpha_i<\sum_j\beta_j$ for $Q\ne0$, a strict form of Theorem~\ref{thm:intro-rev} for the GHZ state of all parties, also follows from the graph models given in \cite{CS} for the extreme rays of the cone of averages, and for facets other than subadditivity it is stated in \cite[Corollary~A.1]{BFN}. The binomial entropies that occur in part~(\ref{it:light}) of Theorem~\ref{thm:intro-rev} have nonpositive derivatives of every positive even order \cite[Theorem~1]{Rasa}, and in the Poisson limit the derivative of the entropy is completely monotone \cite{AL}. In the other direction, the inequalities also hold for states outside holography whose entropies obey a minimal-surface formula, among them random tensor networks, as reviewed by Grimaldi and Headrick \cite{GHrev}. We are not aware of an earlier statement that superbalanced holographic entropy inequalities are reversed on all states of one of the three classes of Theorem~\ref{thm:intro-rev}.
+
+\subsection*{Outline}
+Section~\ref{sec:setting} fixes notation. Section~\ref{sec:holo} contains the holographic side: the majorization test, the restriction to a pair, an averaging lemma, and Theorem~\ref{thm:intro-holo}. Sections~\ref{sec:two}, \ref{sec:dicke} and~\ref{sec:light} treat the three classes of states. Section~\ref{sec:sharp} shows that the rank condition cannot be relaxed, Section~\ref{sec:renyi} proves Theorems~\ref{thm:intro-renyi} and~\ref{thm:window}, and Section~\ref{sec:stop} lists states outside the reach of these methods.
+
+\section{Setting}\label{sec:setting}
+
+Let $\Omega$ be a finite set of parties and consider a pure state on the tensor product of their Hilbert spaces. For $X\subseteq\Omega$ we write $S(X)$ for the entropy of the reduced state of $X$, so that $S(\emptyset)=0$ and $S(X)=S(\Omega\setminus X)$. One party, $O$, is singled out as the purifier, and the sets $L_i$, $R_j$ in \eqref{eq:Q} are nonempty subsets of $\Omega\setminus\{O\}$; a term containing $O$ can be replaced by its complement.
+
+\phantomsection\label{n:3}A \emph{graph model} is a finite graph with nonnegative capacities on its edges in which some vertices, the boundary vertices, are labelled by parties; a party may label several of them. For $X\subseteq\Omega$, $S_G(X)$ is the smallest total capacity of a set of edges whose removal disconnects the boundary vertices with labels in $X$ from those with labels in $\Omega\setminus X$. The inequality $Q(S)\ge0$ is \emph{holographic} if $Q(S_G)\ge0$ for every graph model $G$ \cite{BNOSSW}. Figure~\ref{fig:graph} shows an example.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}, bd/.style={circle,draw,fill=black!8,minimum size=7mm}, bulk/.style={circle,draw,fill=black,inner sep=1.6pt}]
+\node[bd] (A) at (0,1) {$A$};
+\node[bd] (B) at (0,-1) {$B$};
+\node[bulk,label=above:$u$] (u) at (2,0) {};
+\node[bulk,label=above:$v$] (v) at (4.6,0) {};
+\node[bd] (C) at (6.6,1) {$C$};
+\node[bd] (O) at (6.6,-1) {$O$};
+\draw (A) -- node[above] {$2$} (u);
+\draw (B) -- node[below] {$1$} (u);
+\draw (u) -- node[below] {$1$} (v);
+\draw (v) -- node[above] {$2$} (C);
+\draw (v) -- node[below] {$1$} (O);
+\draw[densely dashed,thick] (2.85,1.2) -- (2.85,-1.2);
+\end{tikzpicture}
+\caption{A graph model with boundary parties $A$, $B$, $C$ and purifier $O$. The dashed line is the minimal cut for $X=\{A,B\}$: it removes the edge from $u$ to $v$, so $S_G(AB)=1$. Also $S_G(A)=2$, $S_G(B)=1$, $S_G(C)=2$.}
+\label{fig:graph}
+\end{figure}
+
+\phantomsection\label{n:4}For $e\subseteq\Omega$ with $|e|\ge2$ put
+\[
+ g_e(X)=\begin{cases}1&\text{if $X\cap e\neq\emptyset$ and $e\setminus X\neq\emptyset$ (we say that $X$ \emph{splits} $e$),}\\0&\text{otherwise,}\end{cases}
+\]
+and $g_e=0$ if $|e|\le1$. This is the entropy vector, in units of $\ln2$, of the state $(|0\cdots0\rangle+|1\cdots1\rangle)/\sqrt2$ shared by the parties of $e$, the other parties being in a product state. For $|e|=2$ it is a Bell pair. The \emph{GHZ cone} consists of the nonnegative combinations of the vectors $g_e$; it is a polyhedral cone, hence closed. Figure~\ref{fig:ghz} illustrates the definition.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}, pt/.style={circle,draw,minimum size=7mm}, sel/.style={circle,draw,fill=black!25,minimum size=7mm}]
+\node[sel] (A) at (0,0) {$A$};
+\node[pt] (B) at (1.3,0) {$B$};
+\node[pt] (C) at (2.6,0) {$C$};
+\node[sel] (D) at (4.3,0) {$D$};
+\node[pt] (O) at (5.6,0) {$O$};
+\draw[thick,rounded corners=11pt] (-0.6,-0.65) rectangle (3.2,0.65);
+\node at (1.3,0.95) {$e=\{A,B,C\}$};
+\end{tikzpicture}
+\caption{The value $g_e(X)$ for $e=\{A,B,C\}$ and the shaded set $X=\{A,D\}$: $X$ contains some but not all parties of $e$, so $g_e(X)=1$. The set $\{A,B,C,D\}$ does not split $e$.}
+\label{fig:ghz}
+\end{figure}
+
+\phantomsection\label{n:5}The inequality \eqref{eq:Q} is superbalanced if and only if
+\begin{equation}\label{eq:sb}
+ Q(g_{pr})=0\qquad\text{for all distinct }p,r\in\Omega,
+\end{equation}
+where $Q(g)=\sum_i\alpha_ig(L_i)-\sum_j\beta_jg(R_j)$ \cite{HHR}: the condition with $r=O$ is balance for the party $p$, and the other pairs give balance after a change of purifier. Since $g_{pqr}=\frac12(g_{pq}+g_{pr}+g_{qr})$ for three parties, a superbalanced $Q$ vanishes on every GHZ state of at most three parties.
+
+\section{Superbalanced inequalities}\label{sec:holo}
+
+Throughout this section $Q$ is as in \eqref{eq:Q} and satisfies \eqref{eq:sb}.
+
+\subsection{The majorization test}
+\phantomsection\label{n:6}Fix distinct parties $p$, $q$ and a weight $w=(w_r)_{r\in\Omega}$ with $w_r\ge0$ and $\sum_rw_r=1$; for a set $V$ put $w(V)=\sum_{r\in V}w_r$. If a set $L$ contains exactly one of $p$ and $q$, let $V_qL$ be the one among $L$ and $\Omega\setminus L$ that contains $q$. \phantomsection\label{n:7}Define two measures on $[0,1]$ by
+\[
+ \mu_{pq}=\sum_{i:\,g_{pq}(L_i)=1}\alpha_i\,\delta_{w(V_qL_i)},\qquad\nu_{pq}=\sum_{j:\,g_{pq}(R_j)=1}\beta_j\,\delta_{w(V_qR_j)} .
+\]
+
+\begin{theorem}\label{thm:maj}
+Suppose that $Q(S_G)\ge0$ for every graph model $G$ that is a star. Then $\mu_{pq}$ is smaller than $\nu_{pq}$ in the convex order: $\int\varphi\,d\mu_{pq}\le\int\varphi\,d\nu_{pq}$ for every convex function $\varphi$ on $[0,1]$.
+\end{theorem}
+
+\begin{proof}
+We drop the indices $pq$. It is enough to show that $\mu$ and $\nu$ have the same total mass and the same first moment and that $\int(v-t)_+\,d\mu\le\int(v-t)_+\,d\nu$ for all $t\in(0,1)$ \cite[Theorem~3.A.1]{SS}.
+
+The difference of the total masses is $Q(g_{pq})=0$. For the first moments, $\int v\,d\mu=\sum_rw_r\sum\alpha_i$, where the inner sum runs over the $L_i$ that separate $p$ and $q$ with $r\in V_qL_i$. For $r=p$ this sum is empty and for $r=q$ it is the total mass. For $r\ne p,q$ it runs over the $L_i$ that have $p$ on one side and $q$ and $r$ on the other, and the indicator of this event is $\frac12(g_{pq}+g_{pr}-g_{qr})$. So \eqref{eq:sb} gives $\int v\,d\mu=\int v\,d\nu$.
+
+Let $t\in(0,1)$ and let $G$ be the star with one boundary vertex for each party, joined to a central vertex with capacities
+\[
+ c_p=1+\varepsilon(w_p+2t-1),\qquad c_q=1+\varepsilon w_q,\qquad c_r=\varepsilon w_r\quad(r\ne p,q),
+\]
+where $\varepsilon>0$ is small (Figure~\ref{fig:star}). In a star $S_G(X)=\min\bigl(c(X),c(\Omega\setminus X)\bigr)$, and here $c(\Omega)=2+2t\varepsilon$. If $X$ separates $p$ and $q$ and $V=V_qX$, then $c(V)=1+\varepsilon w(V)$ and $c(\Omega\setminus V)=1+\varepsilon(2t-w(V))$, so $S_G(X)=1+\varepsilon w(V)-2\varepsilon(w(V)-t)_+$. If $X$ does not separate them, let $U$ be the one of $X$ and $\Omega\setminus X$ that contains neither; then $S_G(X)=\varepsilon w(U)$. The function $\ell=\sum_{r\ne p}w_rg_{pr}$ takes at $X$ the value $w$ of the side of $X$ that does not contain $p$. Hence in both cases
+\begin{equation}\label{eq:star}
+ S_G(X)=g_{pq}(X)\bigl(1-2\varepsilon\,(w(V_qX)-t)_+\bigr)+\varepsilon\,\ell(X),
+\end{equation}
+the first term being zero when $X$ does not separate $p$ and $q$. Now apply $Q$. By \eqref{eq:sb}, $Q(g_{pq})=Q(\ell)=0$, and therefore
+\[
+ 0\le Q(S_G)=2\varepsilon\Bigl(\int(v-t)_+\,d\nu-\int(v-t)_+\,d\mu\Bigr).\qedhere
+\]
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}, bd/.style={circle,draw,fill=black!8,minimum size=7mm}, bulk/.style={circle,draw,fill=black,inner sep=1.6pt}]
+\node[bulk] (u) at (0,0) {};
+\node[bd] (p) at (-4,0.9) {$p$};
+\node[bd] (q) at (4,0.9) {$q$};
+\node[bd] (r) at (-1.6,-1.9) {$r$};
+\node[bd] (s) at (1.6,-1.9) {$s$};
+\draw (u) -- node[above,sloped] {$1+\varepsilon(w_p+2t-1)$} (p);
+\draw (u) -- node[above,sloped] {$1+\varepsilon w_q$} (q);
+\draw (u) -- node[left] {$\varepsilon w_r$} (r);
+\draw (u) -- node[right] {$\varepsilon w_s$} (s);
+\end{tikzpicture}
+\caption{The star used in the proof of Theorem~\ref{thm:maj}: the two edges to $p$ and $q$ have capacity about $1$, the others are small. The minimal cut for a set that separates $p$ and $q$ removes one of the two heavy edges, and which one it removes depends on whether $w(V_qX)$ is below or above $t$.}
+\label{fig:star}
+\end{figure}
+
+The test of Grimaldi, Headrick and Hubeny \cite{GHH} for a party $A$ with positive weights on the other parties is Theorem~\ref{thm:maj} with $p=O$ and $q=A$: then $V_qL=L$ for the terms that contain $A$, and adding the constant $w_A$ to all values does not change the convex order. Figure~\ref{fig:atoms} shows the two measures for the inequality
+\begin{equation}\label{eq:six}
+\begin{split}
+ &3S(ABC)+3S(ABD)+S(ABE)+S(ACD)+3S(ACE)+S(ADE)+S(BCD)+S(BCE)\\
+ &\qquad+S(BDE)+S(CDE)\ge2S(AB)+2S(AC)+S(AD)+S(AE)+S(BC)+2S(BD)\\
+ &\qquad+2S(CE)+S(DE)+2S(ABCD)+2S(ABCE)+S(ABDE)+S(ACDE),
+\end{split}
+\end{equation}
+one of the five-party inequalities of \cite{HC}.
+
+\begin{figure}[htbp]
+\centering
+\input{figs/atoms.tex}
+\caption{The measures $\mu_{pq}$ and $\nu_{pq}$ for inequality \eqref{eq:six} with $p=A$, $q=O$ and the weights $0.28$, $0.12$, $0.18$, $0.07$, $0.15$, $0.20$ on $A$, $B$, $C$, $D$, $E$, $O$. Left: the atoms (the two families are shifted by $\mp0.006$ to keep them apart). Right: $t\mapsto\int(v-t)_+$ for $\mu_{pq}$, for $\nu_{pq}$, and their difference, which is nonnegative as Theorem~\ref{thm:maj} requires.}
+\label{fig:atoms}
+\end{figure}
+
+\subsection{Restriction to a pair}
+\phantomsection\label{n:8}Let $Q_{pq}$ be the sum of the terms of $Q$ whose set contains exactly one of $p$ and $q$:
+\[
+ Q_{pq}(S)=\sum_{i:\,g_{pq}(L_i)=1}\alpha_iS(L_i)-\sum_{j:\,g_{pq}(R_j)=1}\beta_jS(R_j).
+\]
+For $p=O$ this is the null reduction of $Q$ on $q$ in the sense of \cite{GHH}.
+
+\begin{theorem}\label{thm:restr}
+If $Q\ge0$ is a superbalanced holographic inequality, then $Q_{pq}\ge0$ is a holographic inequality for all distinct $p$, $q$.
+\end{theorem}
+
+\begin{proof}
+Let $G$ be a graph model. Putting a new vertex in the middle of every edge that joins two boundary vertices, with the capacity of that edge on both halves, does not change any minimal cut; so we may assume that there is no such edge. \phantomsection\label{n:27}Let $V_0$ be the set of the other vertices, which we call internal. For $\varepsilon>0$ let $G_\varepsilon$ be obtained from $G$ by multiplying all capacities by $\varepsilon$ and joining every internal vertex to a new boundary vertex labelled $p$ and to a new one labelled $q$, both edges with capacity $1$ (Figure~\ref{fig:gadget}). Choose $\varepsilon$ so small that $\varepsilon$ times the total capacity of $G$ is less than $2$.
+
+A cut for $X$ puts every internal vertex on the side of $X$ or on the side of $\Omega\setminus X$. If $X$ separates $p$ and $q$, every internal vertex cuts exactly one of its two new edges wherever it is put, so $S_{G_\varepsilon}(X)=|V_0|+\varepsilon S_G(X)$. If $X$ does not separate them, let $W$ be the side that contains neither. Putting an internal vertex on the side of $W$ costs $2$, more than all the old edges together; hence all internal vertices go to the other side, and $S_{G_\varepsilon}(X)=\varepsilon\sum_{x\in W}D_x$, where $D_x$ is the total capacity in $G$ of the edges at the boundary vertices labelled $x$. The indicator of the event that $x$ lies on the side containing neither $p$ nor $q$ is $h_x=\frac12(g_{px}+g_{qx}-g_{pq})$. So
+\[
+ S_{G_\varepsilon}=g_{pq}\,\bigl(|V_0|+\varepsilon S_G\bigr)+\varepsilon\sum_{x\ne p,q}D_xh_x .
+\]
+By \eqref{eq:sb}, $Q(g_{pq})=0$ and $Q(h_x)=0$, while $Q(g_{pq}S_G)=Q_{pq}(S_G)$. Hence $0\le Q(S_{G_\varepsilon})=\varepsilon\,Q_{pq}(S_G)$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}, bd/.style={circle,draw,fill=black!8,minimum size=6.5mm,inner sep=0pt}, bulk/.style={circle,draw,fill=black,inner sep=1.6pt}]
+\node[bd] (x) at (-4.2,0) {$x$};
+\node[bulk,label=below:$u$] (u) at (-2,0) {};
+\node[bulk,label=below:$v$] (v) at (2,0) {};
+\node[bd] (y) at (4.2,0) {$y$};
+\node[bd] (p1) at (-3,1.7) {$p$};
+\node[bd] (q1) at (-1,1.7) {$q$};
+\node[bd] (p2) at (1,1.7) {$p$};
+\node[bd] (q2) at (3,1.7) {$q$};
+\draw (x) -- node[below] {$\varepsilon c_1$} (u);
+\draw (u) -- node[below] {$\varepsilon c_2$} (v);
+\draw (v) -- node[below] {$\varepsilon c_3$} (y);
+\draw (u) -- node[left] {$1$} (p1);
+\draw (u) -- node[right] {$1$} (q1);
+\draw (v) -- node[left] {$1$} (p2);
+\draw (v) -- node[right] {$1$} (q2);
+\end{tikzpicture}
+\caption{The graph $G_\varepsilon$ for a model $G$ that is a path $x$, $u$, $v$, $y$ with capacities $c_1$, $c_2$, $c_3$. When $X$ separates $p$ and $q$, each internal vertex pays $1$ whichever side it takes, and the old cut problem appears at order $\varepsilon$.}
+\label{fig:gadget}
+\end{figure}
+
+\subsection{An averaging lemma}
+\phantomsection\label{n:9}The following consequence of Theorem~\ref{thm:maj} is used for all the states in the later sections. For a function $g$ on $[0,1]$ let $(g\circ w)(X)=g(w(X))$.
+
+\begin{lemma}\label{lem:avg}
+Let $Q$ be superbalanced with $Q(S_G)\ge0$ on all stars. Let $g$ be a function on $[0,1]$ with $g(x)=g(1-x)$ and $g(0)=g(1)=0$, and let $\chi(x)=g(x)/(x(1-x))$. If $\chi$ is convex on $(0,1)$, then $Q(g\circ w)\le0$ for every weight $w$; if moreover $\chi$ is strictly convex, then equality holds if and only if $\mu_{pq}=\nu_{pq}$ for all $p\ne q$ with $w_pw_q>0$. If $\chi$ is concave, then $Q(g\circ w)\ge0$.
+\end{lemma}
+
+\begin{proof}
+Summing over ordered pairs $(p,q)$ with $X$ separating them and $q\in V=V_qX$ one finds
+\[
+ g(w(X))=\frac12\sum_{p\ne q}w_pw_q\,g_{pq}(X)\,\chi\bigl(w(V_qX)\bigr).
+\]
+Indeed, the pairs with $q\in X$ and $p\notin X$ contribute $w(X)w(\Omega\setminus X)\chi(w(X))=g(w(X))$, and the pairs with $q\notin X$ and $p\in X$ contribute the same by the symmetry of $g$. Hence
+\[
+ Q(g\circ w)=\frac12\sum_{p\ne q}w_pw_q\Bigl(\int\chi\,d\mu_{pq}-\int\chi\,d\nu_{pq}\Bigr).
+\]
+When $w_pw_q>0$, both measures live on $[w_q,1-w_p]$, a compact subset of $(0,1)$, and Theorem~\ref{thm:maj} gives the inequalities. For the equality, write $\Phi(t)=\int(v-t)_+\,d(\nu_{pq}-\mu_{pq})\ge0$. Since $\mu_{pq}$ and $\nu_{pq}$ have the same mass and first moment, $\int\chi\,d(\nu_{pq}-\mu_{pq})=\int\Phi(t)\,d\chi'(t)$, where $d\chi'$ is the second derivative of $\chi$ as a measure. If $\chi$ is strictly convex, this measure charges every interval, and so the integral vanishes only if $\Phi=0$, that is $\mu_{pq}=\nu_{pq}$.
+\end{proof}
+
+\subsection{GHZ states and $3$-balance}
+\phantomsection\label{n:10}The \emph{restriction of $Q$ to $e\subseteq\Omega$}, written $Q_e$, is the combination obtained by replacing every set $L$ in \eqref{eq:Q} with $L\cap e$, identifying sets that are complementary in $e$, and dropping the empty set and $e$.
+
+\begin{corollary}\label{cor:ghz}
+Let $Q\ge0$ be a superbalanced holographic inequality and $e\subseteq\Omega$. Then $Q(g_e)\le0$, with equality if and only if the restriction of $Q$ to $e$ vanishes. In particular, if $Q\ne0$ then $\sum_i\alpha_i<\sum_j\beta_j$.
+\end{corollary}
+
+\begin{proof}
+For $|e|\le1$ there is nothing to prove. Choose a weight $w$ with support $e$ such that different subsets of $e$ have different weights, and let $g=1$ on $(0,1)$ and $g(0)=g(1)=0$. Then $g\circ w=g_e$, and $\chi(x)=1/(x(1-x))$ is strictly convex. Lemma~\ref{lem:avg} gives $Q(g_e)\le0$, with equality if and only if $\mu_{pq}=\nu_{pq}$ for all distinct $p,q\in e$. By the choice of $w$, the difference $\mu_{pq}-\nu_{pq}$ at the point $w(T)$, where $T\subseteq e$ contains $q$ and not $p$, is the total coefficient in $Q$ of the sets $L$ with $L\cap e\in\{T,e\setminus T\}$. This gives the criterion. For $e=\Omega$ every $L_i$ and $R_j$ splits $e$, so $Q(g_\Omega)=\sum\alpha_i-\sum\beta_j$, and the restriction of $Q$ to $\Omega$ is $Q$ itself.
+\end{proof}
+
+The inequality $\sum\alpha_i<\sum\beta_j$ also follows from the description of the average-entropy cone \cite{CSWZ,CS}, applied to the average of $Q$ over all permutations of the parties. Figure~\ref{fig:ghzsign} shows the values $Q(g_e)$ for two five-party inequalities: they are zero for $|e|\le3$ and nonpositive for larger $e$. The first is the cyclic inequality
+\begin{equation}\label{eq:cyc}
+\begin{split}
+ &S(ABC)+S(ABD)+S(ACE)+S(BDE)+S(CDE)\\
+ &\qquad\ge S(AB)+S(AC)+S(BD)+S(CE)+S(DE)+S(ABCDE)
+\end{split}
+\end{equation}
+of \cite{BNOSSW}, and the second is
+\begin{equation}\label{eq:eight}
+\begin{split}
+ &S(AD)+S(BC)+S(ABE)+S(ACE)+S(ADE)+S(BDE)+S(CDE)\\
+ &\qquad\ge S(A)+S(B)+S(C)+S(D)+S(AE)+S(DE)+S(BCE)+S(ABDE)+S(ACDE)
+\end{split}
+\end{equation}
+from the list of \cite{HC}.
+
+\begin{figure}[htbp]
+\centering
+\input{figs/ghzsign.tex}
+\caption{The values $Q(g_e)$ for inequalities \eqref{eq:cyc} and \eqref{eq:eight} on the $22$ sets $e$ of four, five or six parties (purifier included), in units of $\ln2$. All are nonpositive, as Corollary~\ref{cor:ghz} states, and all sets of two or three parties give zero.}
+\label{fig:ghzsign}
+\end{figure}
+
+The next result gives a strict inequality at the smallest size where it is possible.
+
+\begin{theorem}\label{thm:four}
+Let $Q\ge0$ be a superbalanced holographic inequality, $Q\ne0$, and $p\in\Omega$. Then $Q(g_{pqrs})<0$ for some parties $q$, $r$, $s$.
+\end{theorem}
+
+\begin{proof}
+Suppose that $Q(g_{pqrs})=0$ for all $q,r,s$. Take a weight $w$ with $w_p=0$ such that different subsets of $\Omega\setminus\{p\}$ have different weights, and put $z_r=g_{pr}$. For a set $L$ let $U$ be the one of $L$ and $\Omega\setminus L$ that does not contain $p$. Then $w(U)$ equals $v(L)=\sum_{r\ne p}w_rz_r(L)$, and $L$ separates $p$ and $q$ exactly when $z_q(L)=1$, in which case $V_qL=U$. Therefore
+\[
+ \int v^2\,d\mu_{pq}=\sum_i\alpha_i\,z_q(L_i)\,v(L_i)^2=\sum_{r,s\ne p}w_rw_s\sum_i\alpha_i\,(z_qz_rz_s)(L_i),
+\]
+and similarly for $\nu_{pq}$, so that $\int v^2\,d(\nu_{pq}-\mu_{pq})=-\sum_{r,s}w_rw_s\,Q(z_qz_rz_s)$. For distinct $q,r,s$ one checks
+\begin{equation}\label{eq:triple}
+ z_qz_rz_s=g_{pqrs}-\tfrac12(g_{qr}+g_{qs}+g_{rs}),
+\end{equation}
+so that $Q(z_qz_rz_s)=Q(g_{pqrs})=0$. If two of $q,r,s$ coincide, $z_qz_rz_s$ is $z_q$ or a product of two such functions, for instance $z_qz_r=\frac12(g_{pq}+g_{pr}-g_{qr})$, and $Q$ vanishes on it by \eqref{eq:sb}. Hence $\int v^2\,d\mu_{pq}=\int v^2\,d\nu_{pq}$, and since $v^2$ is strictly convex, Theorem~\ref{thm:maj} and the argument at the end of the proof of Lemma~\ref{lem:avg} give $\mu_{pq}=\nu_{pq}$. By the choice of $w$, this says that for every set $U\subseteq\Omega\setminus\{p\}$ containing $q$, the terms with side $U$ have equal total coefficients on the two sides. Since $q$ is arbitrary, $Q=0$.
+\end{proof}
+
+\phantomsection\label{n:11}Let $I_K(S)=\sum_{\emptyset\ne J\subseteq K}(-1)^{|J|+1}S(J)$ for $K\subseteq\Omega\setminus\{O\}$ and write $Q=\sum_Kq_KI_K$. Following \cite{HHR}, $Q$ is \emph{$R$-balanced} if $q_K=0$ for all $|K|\le R$.
+
+\begin{corollary}\label{cor:3bal}
+No nonzero holographic entropy inequality is $3$-balanced.
+\end{corollary}
+
+\begin{proof}
+A $3$-balanced $Q$ is superbalanced \cite{HHR}. Moreover, for $X\subseteq\Omega\setminus\{O\}$ the value $g_{Oqrs}(X)$ is $1$ if $X$ meets $\{q,r,s\}$ and $0$ otherwise, and $I_K$ of this function is $1$ if $K\subseteq\{q,r,s\}$ and $0$ otherwise. Hence $Q(g_{Oqrs})=\sum_{\emptyset\ne K\subseteq\{q,r,s\}}q_K=0$. Theorem~\ref{thm:four} with $p=O$ gives $Q=0$.
+\end{proof}
+
+With Theorems~\ref{thm:maj}, \ref{thm:restr} and~\ref{thm:four}, which are the three parts of Theorem~\ref{thm:intro-holo} in order, this proves Theorem~\ref{thm:intro-holo} and Corollary~\ref{cor:intro-3bal}, and it answers the question of He, Hubeny and Rangamani \cite{HHR}. The only graphs used in the argument are stars, so every nonzero $3$-balanced combination of entropies, holographic or not, takes negative values on stars.
+
+As a check, we have evaluated the $1877$ six-party inequalities of Hern\'andez-Cuenca, Hubeny and Jia \cite{HHJ} on all GHZ vectors. Of them $1876$ are superbalanced, and none of these is positive on any $g_e$, while each of them is negative on some four-element set through every party, as Theorem~\ref{thm:four} predicts (Figure~\ref{fig:hhj}). The same holds for the $88160$ superbalanced inequalities among the $88161$ representatives in the six-party catalogue \cite{HECdata}; the remaining one is subadditivity.
+
+\begin{figure}[htbp]
+\centering
+\input{figs/hhj.tex}
+\caption{The $1876$ superbalanced inequalities of \cite{HHJ} for six regions and a purifier: number of distinct terms against $\sum\beta_j-\sum\alpha_i=-Q(g_\Omega)$, which is positive by Corollary~\ref{cor:ghz}. The size of a dot grows with the number of inequalities at that point.}
+\label{fig:hhj}
+\end{figure}
+
+\section{Reduced states of rank at most two}\label{sec:two}
+
+\subsection{Normal forms}
+\phantomsection\label{n:12}Let $\psi$ be a unit vector in $\bigotimes_{r\in\Omega}H_r$ such that all reduced states of $\psi$ have rank at most two. Then every matrix obtained by flattening $\psi$ along a division of the parties into two groups has rank at most two. The tensors with this property form the secant variety of the Segre variety \cite{LM,Raicu}, which consists of the points on the secant lines and on the tangent lines of the product states. So $\psi$ has one of two forms:
+\begin{itemize}
+\item[\textup{(I)}] $\psi=a\Phi+b\Phi'$, where $\Phi=\bigotimes_r\phi_r$ and $\Phi'=\bigotimes_r\phi'_r$ with unit vectors $\phi_r$, $\phi'_r$;
+\item[\textup{(II)}] $\psi=a\Phi+\sum_rb_r\Phi^{(r)}$, where $\Phi^{(r)}$ is obtained from $\Phi$ by replacing $\phi_r$ with a unit vector orthogonal to it.
+\end{itemize}
+The reduced state \phantomsection\label{n:28}$\rho_X$ has at most two nonzero eigenvalues $\lambda_X\le\frac12$ and $1-\lambda_X$, and we put $D_X=\lambda_X(1-\lambda_X)$.
+
+\begin{lemma}\label{lem:det}
+In case \textup{(I)} \phantomsection\label{n:29}let $c_r=|\langle\phi_r|\phi'_r\rangle|^2$, $\theta=\prod_{r\in\Omega}c_r$ and $k=|ab|^2$. Then
+\[
+ D_X=k\Bigl(1-\prod_{r\in X}c_r\Bigr)\Bigl(1-\prod_{r\notin X}c_r\Bigr),\qquad\sqrt k\,(1-\sqrt\theta)\le\tfrac12 .
+\]
+In case \textup{(II)} \phantomsection\label{n:30}let $\beta=\sum_r|b_r|^2$, and $w_r=|b_r|^2/\beta$ if $\beta>0$. Then $\beta\le1$ and $D_X=\beta^2\,w(X)\bigl(1-w(X)\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Let $Y=\Omega\setminus X$ and write $\Phi=\Phi_X\otimes\Phi_Y$, and similarly for $\Phi'$. In case (I) the nonzero eigenvalues of $\rho_X$ are those of $CG_Y^{\mathsf T}C^*G_X$, where $C=\operatorname{diag}(a,b)$ and $G_X$, $G_Y$ are the Gram matrices of the pairs $(\Phi_X,\Phi'_X)$ and $(\Phi_Y,\Phi'_Y)$. Their product is $|ab|^2\det G_X\det G_Y$, which is the formula, and their sum is $1$. The bound follows from $1=\|\psi\|^2\ge|a|^2+|b|^2-2|ab|\sqrt\theta\ge2|ab|(1-\sqrt\theta)$.
+
+In case (II) we have $\psi=a\,\Phi_X\otimes\Phi_Y+B_X\otimes\Phi_Y+\Phi_X\otimes B_Y$, where $B_X\perp\Phi_X$ has $\|B_X\|^2=\beta w(X)$, and similarly for $B_Y$. In the orthonormal systems $(\Phi_X,B_X/\|B_X\|)$ and $(\Phi_Y,B_Y/\|B_Y\|)$ the coefficient matrix of $\psi$ is
+\[
+ \begin{pmatrix}a&\sqrt{\beta w(Y)}\\\sqrt{\beta w(X)}&0\end{pmatrix},
+\]
+and $D_X$ is the squared modulus of its determinant. (If $B_X=0$ or $B_Y=0$ then $\rho_X$ has rank one.) Finally $|a|^2+\beta=1$.
+\end{proof}
+
+\subsection{Two identities}
+The two identities below write $D/(D+\tau)$ as an average of GHZ vectors over random sets of parties.
+
+\begin{lemma}\label{lem:poisson}
+\phantomsection\label{n:13}Let $w$ be a weight on $\Omega$ and, for $s>0$, let $E(s)$ be the random set that contains each $r\in\Omega$ with probability $1-e^{-sw_r}$, independently for different $r$. Let $D=w(X)(1-w(X))$ and $t>0$. Then
+\[
+ \frac{D}{D+t(t+1)}=\frac{t(t+1)}{2t+1}\int_0^\infty e^{-ts}\,\mathbb E\,g_{E(s)}(X)\,ds .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $x=w(X)$. The set $X$ splits $E(s)$ if $E(s)$ meets both $X$ and its complement, so
+\[
+ \mathbb E\,g_{E(s)}(X)=(1-e^{-sx})(1-e^{-s(1-x)})=1-e^{-sx}-e^{-s(1-x)}+e^{-s}.
+\]
+Multiplying by $e^{-ts}$ and integrating gives
+\[
+ \Bigl(\frac1t+\frac1{t+1}\Bigr)-\Bigl(\frac1{t+x}+\frac1{t+1-x}\Bigr)=(2t+1)\Bigl(\frac1{t(t+1)}-\frac1{t(t+1)+x(1-x)}\Bigr),
+\]
+because $(t+x)(t+1-x)=t(t+1)+x(1-x)$. This is the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:geom}
+\phantomsection\label{n:14}Let $c_r\in[0,1]$ with $\theta=\prod_rc_r<1$, let $k>0$, $\tau>0$, and let $\rho\in(0,1)$ be the root of $(1-\rho)(1-\rho\theta)=\tau\rho/k$. For $i\ge1$ let $E_i$ be the random set that contains $r$ with probability $1-c_r^i$, independently. Let $u=\prod_{r\in X}c_r$, $v=\prod_{r\notin X}c_r$ and $D=k(1-u)(1-v)$. Then
+\[
+ \frac{D}{D+\tau}=\frac{(1-\rho)(1-\rho\theta)}{1-\rho^2\theta}\sum_{i\ge1}\rho^i\,\mathbb E\,g_{E_i}(X),
+\]
+and $D=k\,\mathbb E\,g_{E_1}(X)$.
+\end{lemma}
+
+\begin{proof}
+The set $X$ splits $E_i$ with probability $(1-u^i)(1-v^i)$, which gives the last formula. Since $uv=\theta$,
+\[
+ \sum_{i\ge1}\rho^i(1-u^i)(1-v^i)=\frac{\rho}{1-\rho}-\frac{\rho u}{1-\rho u}-\frac{\rho v}{1-\rho v}+\frac{\rho\theta}{1-\rho\theta}
+ =\frac{\rho\,(1-\rho^2\theta)(1-u)(1-v)}{(1-\rho)(1-\rho\theta)(1-\rho u)(1-\rho v)} .
+\]
+Here $(1-\rho u)(1-\rho v)=1-\rho(u+v)+\rho^2\theta$, and $u+v=1+\theta-D/k$, so this product equals $(1-\rho)(1-\rho\theta)+\rho D/k=\rho(\tau+D)/k$. Inserting this gives the claim.
+\end{proof}
+
+\subsection{Entropies}
+A function $F$ on $[0,\infty)$ with $F(0)=0$ is a \emph{complete Bernstein function} if
+\[
+ F(x)=bx+\int_{(0,\infty)}\frac{x}{x+\tau}\,\sigma(d\tau)
+\]
+with $b\ge0$ and a positive measure $\sigma$ for which $\int(1+\tau)^{-1}\sigma(d\tau)$ is finite \cite[Theorem~6.2]{SSV}.
+
+\begin{proposition}\label{prop:cbf}
+Let $\psi$ be as above and $F$ a complete Bernstein function with $F(0)=0$. Then the vector $X\mapsto F(D_X)$ lies in the GHZ cone. If every one-party reduced state of $\psi$ has rank two and $\sigma\ne0$, it can be written with a positive coefficient at $g_\Omega$.
+\end{proposition}
+
+\begin{proof}
+Since the GHZ cone is closed and convex, it suffices to treat the functions $x\mapsto x$ and $x\mapsto x/(x+\tau)$. In case (II), Lemma~\ref{lem:det} gives
+\[
+ D_X=\beta^2\sum_{\{p,q\}}w_pw_q\,g_{pq}(X),
+\]
+and $D_X/(D_X+\tau)$ is the expression of Lemma~\ref{lem:poisson} with $t(t+1)=\tau/\beta^2$. In case (I), either $\theta=1$ or $ab=0$, in which case $\psi$ is a product state and $D_X=0$, or Lemma~\ref{lem:geom} applies to both functions. All coefficients are nonnegative.
+
+A one-party reduced state of rank two means $c_r<1$ in case (I) and $w_r>0$ in case (II). If this holds for all parties, then $E_1=\Omega$ has positive probability in case (I), and so has $E(s)=\Omega$ for every $s>0$ in case (II); hence $g_\Omega$ receives a positive coefficient for every $\tau$.
+\end{proof}
+
+\begin{theorem}\label{thm:two}
+Let $\psi$ be a pure state all of whose reduced states have rank at most two. Its von Neumann entropy vector, its R\'enyi entropy vectors of the orders $\alpha\in(0,1)$ and its Tsallis entropy vectors of the orders $q\in(0,2]$ and $q=3$ lie in the GHZ cone. Consequently $Q(S)\le0$ for every superbalanced holographic inequality $Q\ge0$, and likewise for these other entropies. If $Q\ne0$, every one-party reduced state has rank two, and $q$ is not $2$ or $3$, the inequality is strict.
+\end{theorem}
+
+\begin{proof}
+\phantomsection\label{n:15}The von Neumann entropy of $\rho_X$ is $h(\lambda_X)$, where $h(t)=-t\ln t-(1-t)\ln(1-t)$. With $D=\lambda(1-\lambda)$,
+\begin{equation}\label{eq:hrep}
+ h(\lambda)=\int_0^\infty\frac{D}{D+t(t+1)}\,\frac{1+2t}{1+t}\,dt .
+\end{equation}
+Indeed $D+t(t+1)=(t+\lambda)(t+1-\lambda)$ and $1+2t=(t+\lambda)+(t+1-\lambda)$, so the integrand equals $\frac{D}{(1+t)(t+1-\lambda)}+\frac{D}{(1+t)(t+\lambda)}$, and $\int_0^\infty\frac{dt}{(1+t)(t+a)}=\frac{-\ln a}{1-a}$. For $q\in(0,1)\cup(1,2)$ the same splitting and $\int_0^\infty\frac{t^{q-1}dt}{(1+t)(t+a)}=\frac{\pi\,(a^{q-1}-1)}{\sin(\pi q)\,(1-a)}$ give
+\[
+ T_q=\frac{1-\lambda^q-(1-\lambda)^q}{q-1}=\frac{\sin\pi q}{\pi(1-q)}\int_0^\infty\frac{D}{D+t(t+1)}\,t^{q-1}\,\frac{1+2t}{1+t}\,dt,
+\]
+with a positive constant in front, while $T_2=2D$ and $T_3=\frac32D$. So $h$ and these $T_q$ are complete Bernstein functions of $D$. For $h$ this is the case of two outcomes of a theorem of Jozsa and Mitchison \cite{JM}: the Shannon entropy of a probability distribution is a complete Bernstein function of each of its elementary symmetric polynomials of degree at least two. For $\alpha\in(0,1)$ the R\'enyi entropy is $S_\alpha=\ln(1+(1-\alpha)T_\alpha)/(1-\alpha)$, a composition of two complete Bernstein functions of $D$ and hence again one \cite[Chapter~7]{SSV}. Proposition~\ref{prop:cbf} gives the first claim. The inequalities follow from Corollary~\ref{cor:ghz}, which says that $Q(g_e)\le0$ for all $e$ and that $Q(g_\Omega)<0$ when $Q\ne0$.
+\end{proof}
+
+In case (II) the determinant $D_X$ is a combination of Bell pairs, so $T_2$ and $T_3$ saturate every superbalanced inequality there.
+
+\begin{corollary}\label{cor:cone}
+The cone spanned by the entropy vectors of all pure states whose reduced states have rank at most two, in any local dimensions, is the GHZ cone. Consequently a linear inequality holds for all these states if and only if it holds for all GHZ states, and a holographic inequality $Q\ge0$ satisfies $Q\le0$ on all of them if and only if it is superbalanced.
+\end{corollary}
+
+\begin{proof}
+One inclusion is Theorem~\ref{thm:two}, and the other holds because GHZ states have reduced states of rank at most two. For the last claim, Bell pairs are such states and are also given by graph models, so $Q(g_{pq})$ is both $\le0$ and $\ge0$.
+\end{proof}
+
+Figure~\ref{fig:cat} shows the values of four inequalities on the states proportional to $\phi^{\otimes n}+\phi'^{\otimes n}$. For orthogonal $\phi$ and $\phi'$ this is a GHZ state, and as $\phi'$ approaches $\phi$ it becomes a product state. Along the family $\phi^{\otimes4}-\phi'^{\otimes4}$, by contrast, the state goes from a GHZ state to the W state, and Figure~\ref{fig:weights} shows how the coefficients of Proposition~\ref{prop:cbf} move with it.
+
+\begin{figure}[htbp]
+\centering
+\input{figs/cat.tex}
+\caption{The value of $Q$ on the state proportional to $\phi^{\otimes n}+\phi'^{\otimes n}$, one qubit per party, with real overlap $c=\langle\phi|\phi'\rangle\in[0,1)$: inequality \eqref{eq:mmi} with $n=4$ and inequalities \eqref{eq:cyc}, \eqref{eq:six} and \eqref{eq:eight} with $n=6$. The values are negative, as Theorem~\ref{thm:two} states, and tend to $0$ as $c\to1$.}
+\label{fig:cat}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\input{figs/weights.tex}
+\caption{The state proportional to $\phi^{\otimes4}-\phi'^{\otimes4}$: total coefficient of the GHZ vectors $g_e$ with $|e|=2$, $3$ and $4$ in the representation of Proposition~\ref{prop:cbf}, against $\gamma=|\langle\phi|\phi'\rangle|^2$. At $\gamma=0$ the only term is $g_\Omega$, with the coefficient $\ln2$; the values at $\gamma=1$, the W state, are those given in Section~\ref{sec:intro}. A vector of the GHZ cone can have several representations; this is the one that comes out of the proof.}
+\label{fig:weights}
+\end{figure}
+
+\section{Dicke states}\label{sec:dicke}
+
+\phantomsection\label{n:16}Let $k=(k_0,\dots,k_{d-1})$ be nonnegative integers with $\sum_ck_c=M$. The \emph{Dicke state} $D_k$ is the normalized sum of all basis states of $M$ particles with $d$ levels in which exactly $k_c$ particles are in level $c$ \cite{Dicke}; for qubits and $k=(M-1,1)$ it is the W state. We give $M_r$ particles to the party $r$, where $\sum_{r\in\Omega}M_r=M$, and put $m_X=\sum_{r\in X}M_r$. Separating the $m=m_X$ particles of $X$ from the others gives the Schmidt decomposition
+\[
+ D_k=\sum_j\Bigl(\prod_c\tbinom{k_c}{j_c}\Big/\tbinom Mm\Bigr)^{1/2}D_j\otimes D_{k-j},
+\]
+where $j$ runs over the occupations of $m$ particles with $j_c\le k_c$. So the spectrum of $\rho_X$ is the multivariate hypergeometric distribution of the occupations $J$ of $m$ particles drawn without replacement, and
+\begin{equation}\label{eq:SDicke}
+ S(X)=\ln\binom Mm-\sum_c\mathbb E\ln\binom{k_c}{J_c},\qquad m=m_X.
+\end{equation}
+
+\subsection{A decomposition of the logarithm of a binomial coefficient}
+\phantomsection\label{n:17}For $2\le s\le M$ and $0\le m\le M$ let
+\[
+ q_s(m)=1-\frac{\binom ms+\binom{M-m}s}{\binom Ms},
+\]
+the probability that a random set of $s$ particles has elements both inside and outside a fixed set of $m$ particles. For $k\ge s$ let
+\[
+ \gamma_s(k)=\binom ks\int_0^1t^{k-s}(1-t)^{s-1}\,\frac{dt}{-\ln t},
+\]
+and let $\gamma_s(k)=0$ for $k<s$.
+
+\begin{lemma}\label{lem:binom}
+For $0\le m\le M$,
+\[
+ \ln\binom Mm=\sum_{s=2}^M\gamma_s(M)\,q_s(m).
+\]
+\end{lemma}
+
+\begin{proof}
+For every integer $n\ge0$,
+\[
+ \ln n!=\int_0^1\Bigl(n-\frac{1-t^n}{1-t}\Bigr)\frac{dt}{-\ln t},
+\]
+because both sides vanish at $n=0$ and the right side increases by $\int_0^1(1-t^{n-1})\,dt/(-\ln t)=\ln n$, a Frullani integral, from $n-1$ to $n$. Hence
+\[
+ \ln\binom Mm=\int_0^1\frac{(1-t^m)(1-t^{M-m})}{1-t}\,\frac{dt}{-\ln t}.
+\]
+By the binomial theorem,
+\[
+ \sum_{s=2}^M\Bigl[\binom Ms-\binom ms-\binom{M-m}s\Bigr]t^{M-s}(1-t)^s=(1-t^m)(1-t^{M-m}),
+\]
+and inserting this gives the lemma.
+\end{proof}
+
+\subsection{The entropy vector}
+
+\begin{theorem}\label{thm:dicke}
+For the Dicke state $D_k$ and every distribution of its particles among the parties,
+\begin{equation}\label{eq:dicke}
+ S(X)=\sum_{s=2}^Mc_s\,q_s(m_X),\qquad c_s=\gamma_s(M)-\sum_c\gamma_s(k_c),
+\end{equation}
+and all $c_s$ are positive if at least two levels are occupied. Consequently $S$ lies in the GHZ cone, and $Q(S)\le0$ for every superbalanced holographic inequality $Q\ge0$. The inequality is strict if $Q\ne0$, at least two levels are occupied and every party holds a particle.
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{lem:binom} to both terms of \eqref{eq:SDicke}, with $k_c$ in place of $M$ in the second, and write $q_s^{(n)}$ for the function $q_s$ with $n$ in place of $M$. The number $J_c$ of particles of level $c$ among the $m$ satisfies $\mathbb E\binom{J_c}s=\binom{k_c}s\binom ms/\binom Ms$, and similarly for $k_c-J_c$. Hence $\mathbb E\,q_s^{(k_c)}(J_c)=q_s(m)$ for $s\le k_c$, which gives \eqref{eq:dicke}.
+
+For the sign, let $k\ge s$. A direct computation gives
+\begin{equation}\label{eq:beta}
+ \frac{\gamma_s(k)}k=\frac1{s(s-1)}\,\mathbb E\,\frac{1-T}{-\ln T},\qquad T\sim\mathrm{Beta}(k-s+1,s-1).
+\end{equation}
+The function $(1-t)/(-\ln t)$ increases from $0$ to $1$, and the distribution of $T$ increases stochastically with $k$. So $\gamma_s(k)/k$ increases strictly with $k\ge s$. Therefore $\gamma_s(k_c)\le(k_c/M)\,\gamma_s(M)$ for every $c$, with strict inequality if $0<k_c<M$, and summing over $c$ gives $c_s>0$.
+
+Finally let $A$ be a uniformly random set of $s$ particles and $e(A)$ the set of parties that hold an element of $A$. Then $X$ splits $e(A)$ exactly when $A$ has elements both in the particles of $X$ and in the others, so $q_s(m_X)=\mathbb E\,g_{e(A)}(X)$. Thus $S$ is in the GHZ cone, and Corollary~\ref{cor:ghz} gives the inequality. If every party holds a particle, then $e(A)=\Omega$ has positive probability for $s=M$, and $Q(g_\Omega)<0$.
+\end{proof}
+
+For the W state of $n$ parties with one qubit each, $c_s=\gamma_s(n)-\gamma_s(n-1)$. For $n=3$ this gives $c_2=\ln\frac{27}{16}$ and $c_3=\ln\frac43$, and for $n=4$ the formula of Section~\ref{sec:intro}. Figure~\ref{fig:dweights} shows the coefficients for five Dicke states of twelve particles, and Figure~\ref{fig:dicke} their entropies divided by $m(M-m)$, the analogue of the function $\chi$ of Lemma~\ref{lem:avg}.
+
+\begin{figure}[htbp]
+\centering
+\input{figs/dweights.tex}
+\caption{The coefficients $c_s$ of Theorem~\ref{thm:dicke} for Dicke states of $M=12$ particles with the occupations $k$ shown. All of them are positive.}
+\label{fig:dweights}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\input{figs/dicke.tex}
+\caption{The same five states: the entropy $E(m)$ of any $m$ of the particles, divided by $m(12-m)$. In these examples the curves are convex.}
+\label{fig:dicke}
+\end{figure}
+
+\section{Linear optical networks}\label{sec:light}
+
+\phantomsection\label{n:18}A passive linear optical network is a unitary operator on finitely many modes that fixes the vacuum and maps the creation operator of the first input mode to $b^\dagger=\sum_iU_{i1}a_i^\dagger$, where $U$ is a unitary matrix. Give the set $I_r$ of output modes to the party $r$ and put $w_r=\sum_{i\in I_r}|U_{i1}|^2$; this is a weight on $\Omega$. If the first input mode is in the state $\psi$ and the others are in the vacuum, the output is the state $\psi$ of the mode $b$. Let $x=w(X)$. Then $b^\dagger=\sqrt x\,b_X^\dagger+\sqrt{1-x}\,b_Y^\dagger$, where $b_X$ and $b_Y$ are normalized modes of $X$ and of its complement $Y$. So the reduced state of $X$ is the output of the pure-loss channel with transmissivity $x$ applied to $\psi$, and
+\begin{equation}\label{eq:light}
+ S(X)=g_\psi(w(X)),
+\end{equation}
+where $g_\psi(x)$ is the entropy of that output. The total state is pure, so $g_\psi(x)=g_\psi(1-x)$, and $g_\psi(0)=g_\psi(1)=0$. Every input thus gives a function of the kind in Lemma~\ref{lem:avg}.
+
+\begin{theorem}\label{thm:light}
+Let $\psi$ be a photon-number state $|n\rangle$, a pure Gaussian state, or a state $a|0\rangle+b|2\rangle$. Then $X\mapsto g_\psi(w(X))$ lies in the GHZ cone, and consequently $Q(S)\le0$ for every superbalanced holographic inequality $Q\ge0$. The inequality is strict if $Q\ne0$, all $w_r$ are positive and $\psi$ is not a coherent state.
+\end{theorem}
+
+We treat the three kinds of input in turn. Figure~\ref{fig:light} shows the functions $\chi(x)=g_\psi(x)/(x(1-x))$ for some of them.
+
+\begin{figure}[htbp]
+\centering
+\input{figs/light.tex}
+\caption{The function $\chi(x)=g_\psi(x)/(x(1-x))$ for the photon-number inputs $|n\rangle$ (left) and for squeezed vacuum inputs with squeezing parameter $\xi$ (right). All the curves are convex.}
+\label{fig:light}
+\end{figure}
+
+\subsection{Photon-number states}
+For $\psi=|n\rangle$ the output is $\sum_j\bigl(\binom njx^j(1-x)^{n-j}\bigr)^{1/2}|j\rangle_X|n-j\rangle_Y$. So $g_\psi(x)$ is the entropy of the binomial distribution, that is $g_\psi(x)=n\,h(x)-\mathbb E\ln\binom nJ$, where $J$ is binomial with parameters $n$ and $x$. Now
+\[
+ h(x)=\sum_{s\ge2}\frac{1-x^s-(1-x)^s}{s(s-1)},
+\]
+and Lemma~\ref{lem:binom}, together with $\mathbb E\binom Js=\binom nsx^s$, gives
+\[
+ \mathbb E\ln\binom nJ=\sum_{s=2}^n\gamma_s(n)\,\bigl(1-x^s-(1-x)^s\bigr).
+\]
+Hence
+\begin{equation}\label{eq:fock}
+ g_\psi(x)=\sum_{s\ge2}c_s\,\bigl(1-x^s-(1-x)^s\bigr),\qquad c_s=\frac{n}{s(s-1)}-\gamma_s(n),
+\end{equation}
+and $c_s>0$ for $n\ge1$ because $\gamma_s(n)/n<1/(s(s-1))$ by \eqref{eq:beta}. Moreover, with $x=w(X)$,
+\[
+ 1-x^s-(1-x)^s=\mathbb E\,g_{E_s}(X),
+\]
+where $E_s$ is the set of parties hit by $s$ independent draws from the distribution $w$. So $g_\psi\circ w$ is in the GHZ cone. If all $w_r$ are positive, then $E_s=\Omega$ has positive probability for $s\ge|\Omega|$, which gives the strict inequality.
+
+A photon-number input is also a limit of Dicke states. Take $M$ qubits with $n$ excitations and give the party $r$ about $w_rM$ of them. As $M\to\infty$ the hypergeometric distribution of the previous section becomes binomial, and the entropy of $X$ tends to $g_{|n\rangle}(w(X))$ (Figure~\ref{fig:limit}).
+
+\begin{figure}[htbp]
+\centering
+\input{figs/limit.tex}
+\caption{The line is $g_\psi(x)/(x(1-x))$ for the input $|3\rangle$. The marks are $E(m)/(x(1-x))$, with $x=m/M$, for Dicke states of $M$ qubits with three excitations.}
+\label{fig:limit}
+\end{figure}
+
+\subsection{Gaussian states}
+\phantomsection\label{n:25}A pure Gaussian state of one mode is a displaced squeezed vacuum. A displacement of the input becomes a product of displacements of the output modes, which changes no entropy, and the phase of the squeezing can be absorbed into $U$. So let $\psi$ be the squeezed vacuum with squeezing parameter $\xi\ge0$, and let $c=\sinh^2\xi$. With the covariance of the vacuum normalized to $I/2$, the output of the loss channel has the covariance $\frac12\bigl(x\,\mathrm{diag}(e^{-2\xi},e^{2\xi})+(1-x)I\bigr)$. Its symplectic eigenvalue is
+\[
+ \nu=\tfrac12\sqrt{1+4cD},\qquad D=x(1-x),
+\]
+and its entropy is $(\nu+\frac12)\ln(\nu+\frac12)-(\nu-\frac12)\ln(\nu-\frac12)$ \cite{Weedbrook}. This entropy, $g_\psi(x)$, equals
+\begin{equation}\label{eq:gauss}
+ g_\psi(x)=\frac12\int_0^1\ln\Bigl(1+\frac{4cD}{1-\sigma^2}\Bigr)d\sigma,
+\end{equation}
+since both expressions vanish at $\nu=\frac12$ and have the derivative $\ln\frac{2\nu+1}{2\nu-1}$ in $\nu$. Now $\ln(1+\kappa D)=\int_{1/\kappa}^\infty\frac{D}{D+\tau}\,\frac{d\tau}\tau$ for every number $\kappa>0$, and the integrand in \eqref{eq:gauss} has this form. So $g_\psi(x)$ is an integral, with a positive measure, of the functions $D/(D+\tau)$, where $D=w(X)(1-w(X))$, and Lemma~\ref{lem:poisson} shows that each of these lies in the GHZ cone. If $c>0$ and all $w_r$ are positive, the sets $E(s)$ of that lemma equal $\Omega$ with positive probability, which gives the strict inequality.
+
+\subsection{The vacuum and two photons}
+Let $\psi=a|0\rangle+b|2\rangle$ and $\beta=|b|^2>0$. In the occupations of the modes $b_X$ and $b_Y$ the output is
+\[
+ a|00\rangle+b\,\bigl(x|20\rangle+\sqrt{2x(1-x)}\,|11\rangle+(1-x)|02\rangle\bigr).
+\]
+The term $|11\rangle$ gives the eigenvalue $2\beta D$ of $\rho_X$, where $D=x(1-x)$. The rest has the coefficient matrix $\bigl(\begin{smallmatrix}a&b(1-x)\\bx&0\end{smallmatrix}\bigr)$; the squares of its singular values have the sum $1-2\beta D$ and the product $\beta^2D^2$, so they are $\lambda^2$ and $(1-\lambda)^2$, where $\lambda(1-\lambda)=\beta D$. Hence
+\begin{equation}\label{eq:zerotwo}
+ g_\psi(x)=2h(\lambda)-2\beta x(1-x)\ln2,\qquad\lambda(1-\lambda)=\beta x(1-x).
+\end{equation}
+The second term has the unfavourable sign, so we use a criterion for functions of $x$.
+
+\begin{lemma}\label{lem:series}
+Let $g$ be continuous on $[0,1]$ with $g(0)=g(1)=0$ and $-g''(x)=W(x)+W(1-x)$ on $(0,1)$, where $W(x)=\sum_{k\ge0}a_kx^k$ converges on $[0,1)$ and $a_k\ge0$ for all $k$. Then
+\[
+ g(x)=\sum_{s\ge2}\frac{a_{s-2}}{s(s-1)}\,\bigl(1-x^s-(1-x)^s\bigr),
+\]
+and consequently $g\circ w$ lies in the GHZ cone for every weight $w$.
+\end{lemma}
+
+\begin{proof}
+Let \phantomsection\label{n:32}$\varphi_s(x)=1-x^s-(1-x)^s$, $c_s=a_{s-2}/(s(s-1))$ and $G_n=\sum_{s=2}^nc_s\varphi_s$. Then $(g-G_n)''\le0$, so $g-G_n$ is concave and vanishes at $0$ and $1$; hence $G_n\le g$. At $x=\frac12$ this gives $\sum_sc_s\le2g(\frac12)$, because $\varphi_s(\frac12)\ge\frac12$. So $G_n$ converges uniformly to a function $G$ with $G(0)=G(1)=0$, and the second derivatives converge locally uniformly on $(0,1)$ to $g''$. Hence $G=g$. The last claim follows from $\varphi_s\circ w=\mathbb E\,g_{E_s}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:light} for $\psi=a|0\rangle+b|2\rangle$]
+By \eqref{eq:hrep} with $\beta x(1-x)$ in the place of $D$,
+\[
+ h(\lambda)=\int_0^\infty\frac{D}{D+u(u+1)}\,\frac{1+2t}{1+t}\,dt,
+\]
+where $D=x(1-x)$ and $u=u(t)\ge0$ is defined by $\beta u(u+1)=t(t+1)$, so that $u\ge t$. Since $D+u(u+1)=(u+x)(u+1-x)$,
+\[
+ \frac{D}{D+u(u+1)}=1-\frac{u(u+1)}{2u+1}\Bigl(\frac1{u+x}+\frac1{u+1-x}\Bigr).
+\]
+Differentiating twice under the integral, which is allowed on compact subsets of $(0,1)$, we get $-g_\psi''(x)=W(x)+W(1-x)$ with
+\[
+ W(x)=4\int_0^\infty\frac{u(u+1)}{2u+1}\,\frac{1}{(u+1-x)^3}\,\frac{1+2t}{1+t}\,dt-2\beta\ln2.
+\]
+The expansion of $(u+1-x)^{-3}$ in powers of $x$ has positive coefficients, so the coefficients $a_k$ of $W$ are positive for $k\ge1$. For $a_0=W(0)$ we use $(2t+1)\,dt=\beta(2u+1)\,du$ and $t\le u$:
+\[
+ W(0)=4\beta\int_0^\infty\frac{u\,du}{(u+1)^2(1+t)}-2\beta\ln2\ge4\beta\int_0^\infty\frac{u\,du}{(u+1)^3}-2\beta\ln2=2\beta(1-\ln2)>0 .
+\]
+So Lemma~\ref{lem:series} applies, and since all $a_k$ are positive, the inequality is strict when all $w_r$ are positive.
+\end{proof}
+
+The input $a|0\rangle+b|1\rangle$ gives a state whose reduced states have rank at most two, and is covered by Theorem~\ref{thm:two}.
+
+\subsection{Other inputs}
+Not every input gives a vector of the GHZ cone. Take six parties with one output mode each and $w_r=1/6$, as in a Fourier interferometer, and $\psi=\sqrt{0.7}\,|1\rangle+\sqrt{0.3}\,|6\rangle$. The entropies of one, two and three parties are $S_1=0.8517$, $S_2=1.2131$ and $S_3=1.3359$, and $4S_2-S_1-3S_3=-0.0073$. A vector of the GHZ cone that is symmetric under all permutations of the parties is a nonnegative combination of the averages of $g_e$ over the sets $e$ of a fixed size, and $4v_2-v_1-3v_3\ge0$ for each of these five vectors, where $v_m$ denotes the value on $m$ parties. So the GHZ cone cannot be used for this input. The function $\chi$ computed from it is nevertheless convex in our numerical evaluation, and if so, Lemma~\ref{lem:avg} gives $Q(S)\le0$ here as well; this is the subject of the first question of Section~\ref{sec:open}.
+
+\subsection{Consequences}
+
+\begin{proof}[Proof of Theorem~\ref{thm:intro-rev}]
+Part~(\ref{it:rank}) is Theorem~\ref{thm:two}, and its converse is Corollary~\ref{cor:cone}. Parts~(\ref{it:dicke}) and~(\ref{it:light}) are Theorems~\ref{thm:dicke} and~\ref{thm:light}.
+\end{proof}
+
+\begin{corollary}\label{cor:stab}
+Every linear entropy inequality that holds for all stabilizer states also holds for the states of Theorem~\ref{thm:intro-rev}, and for the R\'enyi and Tsallis vectors of Theorem~\ref{thm:two}.
+\end{corollary}
+
+\begin{proof}
+GHZ states and their tensor products are stabilizer states, so such an inequality holds on all nonnegative integer combinations of the vectors $g_e$, and therefore on the GHZ cone.
+\end{proof}
+
+\section{The rank condition}\label{sec:sharp}
+
+The reversal on states of rank two does not extend to rank three. One state is enough for all inequalities, if its four factors are given to suitable parties.
+
+\begin{proposition}\label{prop:rank3}
+Let $\psi=(|0001\rangle+|1010\rangle+|2100\rangle)/\sqrt3$, a state of one qutrit and three qubits. Let $Q\ge0$ be a superbalanced holographic entropy inequality, $Q\ne0$, and let $p\in\Omega$. There are parties $q$, $r$, $s$ such that, if $p,q,r,s$ hold the four factors of $\psi$ in any order and the other parties are in a product state, then $Q(S)=-Q(g_{pqrs})\ln\frac43>0$.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:four} there are $q,r,s$ with $Q(g_e)<0$, where $e=\{p,q,r,s\}$. For a state as in the statement, $Q(S)=Q_e(S_\psi)$, where $Q_e$ is the restriction of $Q$ to $e$ and $S_\psi$ is the entropy vector of $\psi$. A pure state of four parties has seven independent entropies, $S(p)$, $S(q)$, $S(r)$, $S(s)$, $S(pq)$, $S(pr)$ and $S(ps)$, and $Q_e$ is a linear function of them which, by \eqref{eq:sb}, vanishes on the six Bell pairs. The six vectors $g_{xy}$ are linearly independent, so the linear functions with this property form a line. It is spanned by $-I_3$, where
+\[
+ -I_3(p:q:r)=S(pq)+S(pr)+S(qr)-S(p)-S(q)-S(r)-S(pqr)
+\]
+is the difference of the two sides of \eqref{eq:mmi}; for pure states of four parties it does not depend on which party is left out. Since $-I_3(g_e)=-1$, we get $Q_e=c\,(-I_3)$ with $c=-Q(g_e)>0$. Finally, the one-party entropies of $\psi$ are $\ln3$ for the qutrit and $h(\frac13)$ for each qubit, and all two-party entropies are $\ln3$, so $-I_3=2\ln3-3h(\frac13)=\ln\frac43$.
+\end{proof}
+
+The path $(|0001\rangle+|1010\rangle+\varepsilon|2100\rangle)/\sqrt{2+\varepsilon^2}$ shows how the sign changes (Figure~\ref{fig:path}). At $\varepsilon=0$ all reduced states have rank at most two and $-I_3=0$. With $p=\varepsilon^2/(2+\varepsilon^2)$ one finds
+\[
+ -I_3=h(p)+2(1-p)\ln2-2h\Bigl(\frac{1-p}2\Bigr),
+\]
+whose derivative in $p$ is $\ln\frac{1+p}{4p}$, positive for $p<\frac13$ and negative for $p>\frac13$. Since $-I_3$ vanishes at $p=0$ and at $p=1$, it is positive for $0<p<1$, that is, as soon as the rank of the first reduced state is three.
+
+\begin{figure}[htbp]
+\centering
+\input{figs/path.tex}
+\caption{The value of $-I_3$ on the state proportional to $|0001\rangle+|1010\rangle+\varepsilon|2100\rangle$. It is zero at $\varepsilon=0$, where all reduced states have rank at most two, and equals $\ln(4/3)$ at $\varepsilon=1$.}
+\label{fig:path}
+\end{figure}
+
+\section{R\'enyi and Tsallis entropies}\label{sec:renyi}
+
+\phantomsection\label{n:20}For a state all of whose reduced states have rank at most two, let $\lambda_X$ be the smaller eigenvalue of $\rho_X$ as in Section~\ref{sec:two}. The R\'enyi and Tsallis entropies of $\rho_X$ are $R_\alpha(\lambda_X)$ and $T_q(\lambda_X)$, where
+\[
+ R_\alpha(\lambda)=\frac{\ln\bigl(\lambda^\alpha+(1-\lambda)^\alpha\bigr)}{1-\alpha},\qquad T_q(\lambda)=\frac{1-\lambda^q-(1-\lambda)^q}{q-1},
+\]
+and $R_1=T_1=h$. By Lemma~\ref{lem:avg} and the proof below, the behaviour of the inequalities is governed by the convexity of these functions divided by $\lambda(1-\lambda)$, shown in Figure~\ref{fig:chitilde}.
+
+\begin{figure}[htbp]
+\centering
+\input{figs/chitilde.tex}
+\caption{The function $F(\lambda)/(\lambda(1-\lambda))$ for the von Neumann entropy, the R\'enyi entropy of order $1/2$ and the Tsallis entropy of order $3/2$ (left), where it is convex, and for the R\'enyi entropy of order $2$ and the Tsallis entropy of order $5/2$ (right). The Tsallis curve on the right is concave, and the R\'enyi curve is neither convex nor concave.}
+\label{fig:chitilde}
+\end{figure}
+
+\begin{lemma}\label{lem:chi}
+Let $\tilde\chi(\lambda)=F(\lambda)/(\lambda(1-\lambda))$ on $(0,1)$.
+\begin{enumerate}
+\item\label{it:chiT} If $F=T_q$ with $q\in(0,2]\cup[3,\infty)$, then $\tilde\chi$ is convex. If $F=T_q$ with $q\in(2,3)$, then $\tilde\chi$ is strictly concave.
+\item\label{it:chiR} If $F=R_\alpha$ with $0<\alpha\le2\ln2$, then $\tilde\chi$ is convex.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(\ref{it:chiT}) Integrating the two terms separately one finds
+\[
+ \frac{T_q(\lambda)}{\lambda(1-\lambda)}=\int_0^1\Bigl[\bigl(t+(1-t)\lambda\bigr)^{q-2}+\bigl(t+(1-t)(1-\lambda)\bigr)^{q-2}\Bigr]dt .
+\]
+The second derivative of the integrand in $\lambda$ has the sign of $(q-2)(q-3)$.
+
+(\ref{it:chiR}) Put $z=(1-2\lambda)^2$ and \phantomsection\label{n:36} $P(z)=\frac12\bigl((1+\sqrt z)^\alpha+(1-\sqrt z)^\alpha\bigr)=\sum_k\binom\alpha{2k}z^k$. Then $R_\alpha(\lambda)=F_\alpha(z)$, where $F_\alpha(z)=\ln2-\ln P(z)/(\alpha-1)$ for $\alpha\ne1$, and $\lambda(1-\lambda)=(1-z)/4$. So it suffices to show that the Taylor coefficients $t_m$ of $F_\alpha(z)/(1-z)$ at $z=0$ are nonnegative, since $\tilde\chi(\lambda)=4\sum_mt_m(1-2\lambda)^{2m}$ and every term of this series is convex. Here $t_m=f_0+\dots+f_m$, where $F_\alpha(z)=\sum_jf_jz^j$. For $\alpha=1$ we have $f_0=\ln2$, $f_j=-1/(2j(2j-1))$ and $\sum_jf_j=0$, so $t_m>0$.
+
+Let $\alpha\ne1$. The function $P$ is analytic in the plane cut along $[1,\infty)$. At a zero, $|1+\sqrt z|=|1-\sqrt z|$, so $z<0$, and $P(-t^2)=(1+t^2)^{\alpha/2}\cos(\alpha\arctan t)$. Hence $P$ has no zero if $\alpha<1$, and exactly one, a simple one at $z=-1/c$ with $c=\cot^2\frac\pi{2\alpha}$, if $1<\alpha\le2\ln2$. So $G(z)=\ln P(z)-\ln(1+cz)$, with the second term present only for $\alpha>1$, is analytic in the cut plane, $G(0)=0$, and $G=O(\ln|z|)$ at infinity. For $x>1$, approaching the cut from above,
+\[
+ \vartheta(x)=\operatorname{Im}G(x+i0)=\arg\bigl(1+v^\alpha e^{-i\pi\alpha}\bigr),\qquad v=\frac{\sqrt x-1}{\sqrt x+1},
+\]
+with the principal value of the argument. Cauchy's formula, with a large circle shrunk onto the cut, gives for $j\ge1$ the coefficients of $G$:
+\[
+ G_j=\frac1\pi\int_1^\infty\vartheta(x)\,x^{-j-1}\,dx=\frac1\pi\int_0^1\vartheta(1/y)\,y^{j-1}\,dy .
+\]
+Now $F_\alpha(1)=0$, that is $\ln P(1)=(\alpha-1)\ln2$, and $G(1)=\sum_{j\ge1}G_j$, so
+\[
+ (\alpha-1)\,t_m=\ln P(1)-\sum_{j=1}^m\bigl[\ln P\bigr]_j=\sum_{j>m}G_j+\Bigl(\ln(1+c)-\sum_{j=1}^m\frac{(-1)^{j+1}c^j}j\Bigr),
+\]
+where $[\,\cdot\,]_j$ denotes the coefficient of $z^j$ and the bracket is present only for $\alpha>1$. Summing the two series,
+\begin{equation}\label{eq:Tm}
+ (\alpha-1)\,t_m=\frac1\pi\int_0^1\vartheta(1/y)\,\frac{y^m}{1-y}\,dy+(-1)^m\int_0^c\frac{y^m}{1+y}\,dy,
+\end{equation}
+where the second integral is present only for $\alpha>1$. The sign of $\vartheta$ is that of $-\sin\pi\alpha$. So $t_m\ge0$ for $\alpha<1$. For $1<\alpha\le2\ln2$ both integrals are positive, so $t_m\ge0$ for even $m$, and $t_1=\ln2-\alpha/2\ge0$ by a direct computation.
+
+It remains to treat odd $m\ge3$ when $\delta=\alpha-1>0$. Put $\omega=\pi(2-\alpha)$ and $\varphi(r)=\arg(1+re^{i\omega})$, so that $\vartheta(x)=\varphi(v^\alpha)$. The derivative $\varphi'(r)=\sin\omega/(1+2r\cos\omega+r^2)$ increases on $[0,-\cos\omega]$ and decreases afterwards, $\varphi(0)=0$, $\varphi'(0)=\sin\omega$, and $\varphi(1)=\omega/2\ge\sin\omega$ because $\omega\ge2\pi(1-\ln2)$. Hence $\varphi(r)\ge r\sin\omega=r\sin\pi\delta$ on $[0,1]$: on the first interval by convexity, and on the second because $\varphi$ is concave there and lies above the line $r\sin\omega$ at both ends. Substituting $y=s^2$ and using $(1+s)^{-\alpha-1}\ge2^{-\alpha-1}$ we find that the first term of \eqref{eq:Tm} is at least
+\[
+ L_m=\frac{\sin\pi\delta}{\pi\,2^\alpha}\,B(2m+2,\alpha),
+\]
+where $B$ is the beta function, while the second integral is at most $U_m=c^{m+1}/(m+1)$. Here $c=\tan^2\frac{\pi\delta}{2\alpha}\le\min(3\delta^2,\,0.22)$. It suffices that $L_m\ge U_m$. For $m=3$ we use $\sin\pi\delta\ge2\delta$ and the fact that $B(8,\alpha)2^{-\alpha}$ decreases in $\alpha$; this gives $L_3\ge(2\delta/\pi)\,B(8,2\ln2)\,4^{-\ln2}>0.0116\,\delta$. On the other hand $U_3=c^4/4<0.0116\,\delta$, by $c\le3\delta^2$ if $\delta\le\frac1{10}$ and by $c\le0.22$ otherwise. Finally $L_{m+2}/L_m=B(2m+6,\alpha)/B(2m+2,\alpha)>\frac12>c^2\ge U_{m+2}/U_m$ for $m\ge3$, and induction finishes the proof.
+\end{proof}
+
+Figure~\ref{fig:taylor} shows the coefficients $t_m$ for several orders.
+
+\begin{figure}[htbp]
+\centering
+\input{figs/taylor.tex}
+\caption{The Taylor coefficients $t_m$ of the proof of Lemma~\ref{lem:chi} for four orders $\alpha$. For $\alpha\le2\ln2$ they are nonnegative; for $\alpha=1.6$ the coefficient $t_1$ is negative.}
+\label{fig:taylor}
+\end{figure}
+
+\subsection{Proof of Theorem~\ref{thm:intro-renyi}}
+\phantomsection\label{n:21}Let $F$ be $R_\alpha$ with $0<\alpha\le2\ln2$, or $T_q$ with $q\in(0,2]\cup[3,\infty)$, and let $\tilde\chi$ be as in Lemma~\ref{lem:chi}. It is convex and symmetric about $\frac12$, so it decreases on $(0,\frac12]$. By continuity we may assume $c_r>0$ for all $r$ in case (I) of Lemma~\ref{lem:det}. If $\theta=1$ there, then $\psi$ is a product state. Otherwise let $\eta=-\ln\theta$ and $w_r=-\ln c_r/\eta$, a weight on $\Omega$, and Lemma~\ref{lem:det} gives, with $x=w(X)$,
+\[
+ D_X=D(x),\qquad D(x)=k\,(1-e^{-\eta x})(1-e^{-\eta(1-x)}).
+\]
+In case (II), $D_X=D(x)$ with $D(x)=\beta^2x(1-x)$ and $x=w(X)$. In both cases $F(\lambda_X)=g(w(X))$, where $g(x)=F(\lambda(x))$ and $\lambda(x)\le\frac12$ solves $\lambda(1-\lambda)=D(x)$, and $g(x)=g(1-x)$, $g(0)=g(1)=0$. Moreover
+\[
+ \chi(x)=\frac{g(x)}{x(1-x)}=\tilde\chi\bigl(\lambda(x)\bigr)\,\delta(x),\qquad\delta(x)=\frac{D(x)}{x(1-x)} .
+\]
+Here $\delta$ is convex and symmetric about $\frac12$: it is constant in case (II), and in case (I) it equals $k\eta^2\int_0^1\int_0^1e^{-\eta(sx+s'(1-x))}\,ds\,ds'$. The function $\lambda(x)=\frac12-\sqrt{\frac14-D(x)}$ is concave. In case (II) this is because $\frac14-D$ is a nonnegative constant plus $\beta^2(x-\frac12)^2$. In case (I), with $y=\eta(x-\frac12)$,
+\[
+ \tfrac14-D=A+B\cosh y,\qquad A=\tfrac14-k(1+\theta),\quad B=2k\sqrt\theta,\quad A+B=\tfrac14-k(1-\sqrt\theta)^2\ge0,
+\]
+and $\sqrt{A+B\cosh y}$ is convex, since with $G=A+B\cosh y$
+\[
+ 2GG''-G'^2=B^2(\cosh y-1)^2+2B(A+B)\cosh y\ge0 .
+\]
+(If $A+B=0$, then $\sqrt G=\sqrt{2B}\,|\sinh\frac y2|$.) A convex decreasing function of a concave one is convex, so $\tilde\chi(\lambda(x))$ is convex. Now $\chi$ is a product of two nonnegative convex functions which are symmetric about $\frac12$, hence decrease on $(0,\frac12]$ and increase on $[\frac12,1)$, and such a product is convex. Lemma~\ref{lem:avg} gives $Q(g\circ w)\le0$. Figure~\ref{fig:rank_two} shows $\lambda$ and $\chi$ for some states of the first form.
+
+\begin{figure}[htbp]
+\centering
+\input{figs/rank_two.tex}
+\caption{The smaller eigenvalue $\lambda(x)$ (left) and the function $\chi(x)$ of the von Neumann entropy (right) for states of form (I), where $D=k(1-e^{-\eta x})(1-e^{-\eta(1-x)})$ with $\eta$ as shown and $k$ equal to the largest value $1/(4(1-e^{-\eta/2})^2)$ of Lemma~\ref{lem:det}, except in the last case, where it is half of it. The limit $\eta\to0$ is the W state.}
+\label{fig:rank_two}
+\end{figure}
+
+For the converse let first $\alpha>2\ln2$, with $\alpha=\infty$ included. For odd $m=2k+1$ and $n=2l+1$ let $\Omega$ consist of the parties $A_1,\dots,A_m,B_1,\dots,B_n$, one of which plays the part of the purifier, and write \phantomsection\label{n:31}$A_i^{(j)}$ for the $j$ parties $A_i,\dots,A_{i+j-1}$, indices taken mod $m$, and $B_i^{(j)}$ likewise. The \emph{toric inequality}
+\[
+ \sum_{i=1}^m\sum_{j=1}^nS\bigl(A_i^{(k+1)}B_j^{(l)}\bigr)\ge\sum_{i=1}^m\sum_{j=1}^nS\bigl(A_i^{(k)}B_j^{(l)}\bigr)+S(A_1\cdots A_m)
+\]
+is holographic \cite{CLY,CSWZ}, and a direct count shows that it is superbalanced. Take $m=n$ and the W state of $2m$ qubits, one for each party, so that $S(X)=s(|X|/(2m))$ with $s=R_\alpha$. Then
+\[
+ Q(S)=m^2\Bigl[s\bigl(\tfrac12\bigr)-s\bigl(\tfrac12-\tfrac1{2m}\bigr)\Bigr]-s\bigl(\tfrac12\bigr)\longrightarrow-\frac{s''(\frac12)}8-s\bigl(\tfrac12\bigr)=\frac{\alpha-2\ln2}2>0
+\]
+as $m\to\infty$, and for $\alpha=\infty$ the left side tends to infinity (Figure~\ref{fig:toric}).
+
+\begin{figure}[htbp]
+\centering
+\input{figs/toric.tex}
+\caption{The value of the toric inequality with $m=n$ on the W state of $2m$ qubits, for R\'enyi orders $\alpha$. It tends to $(\alpha-2\ln2)/2$.}
+\label{fig:toric}
+\end{figure}
+
+For $q\in(2,3)$ take a W state with weights, that is $\sum_r\sqrt{w_r}\,|1_r\rangle$, where $|1_r\rangle$ is the state with the party $r$ excited, so that $D_X=w(X)(1-w(X))$. Here $g=T_q$ and $\chi=\tilde\chi$ is strictly concave, so Lemma~\ref{lem:avg} gives $Q(T_q)\ge0$, and $>0$ for every $Q\ne0$ when all $w_r$ are positive and different subsets have different weights. So on these states every superbalanced inequality holds, in the holographic direction. This finishes the proof. \qed
+
+For $\alpha\in(1,2\ln2]$ the argument above does not say whether the entropy vectors lie in the GHZ cone; this is taken up in Section~\ref{sec:window}. Figure~\ref{fig:orders} shows that on the W state of four parties the sign of $-I_3$ already changes at orders outside the ranges of the theorem.
+
+\begin{figure}[htbp]
+\centering
+\input{figs/orders.tex}
+\caption{The value of $-I_3$ on the W state of four parties for the Tsallis entropies (left) and the R\'enyi entropies (right), as a function of the order. It is positive for $q\in(2,3)$, and for $\alpha$ above about $1.41$; the dashed line marks $\alpha=2\ln2$.}
+\label{fig:orders}
+\end{figure}
+
+\subsection{The GHZ cone for orders above one}\label{sec:window}
+Proposition~\ref{prop:cbf} does not apply to $R_\alpha$ with $\alpha>1$, which is not a complete Bernstein function of $D=\lambda(1-\lambda)$. For $\alpha$ near $1$ it is close to one, and that is enough. In this subsection $\delta=\alpha-1\in(0,\frac14]$, the entropies $R=R_\alpha$ and $T=T_\alpha$ are regarded as functions of $D$, and \phantomsection\label{n:33}
+\[
+ D_\star=\frac1{4\cos^2\frac{\pi}{2\alpha}},
+\]
+which is at least $(\pi\delta)^{-2}$.
+
+\begin{lemma}\label{lem:split}
+For $0\le D\le\frac14$ one has $R(D)=\mathcal B(D)-\delta^{-1}\ln(1-D/D_\star)$, where \phantomsection\label{n:37}$\mathcal B$ is a complete Bernstein function with $\mathcal B(0)=0$ and without linear term. Its measure $\sigma$ satisfies $\sigma(d\tau)\ge\frac25\tau^{\alpha-1}d\tau$ on $(0,\frac18]$.
+\end{lemma}
+
+\begin{proof}
+By the proof of Theorem~\ref{thm:two}, $T$ is a complete Bernstein function of $D$, so it is holomorphic off $(-\infty,0]$, with positive imaginary part in the upper half-plane and positive derivative on $(0,\infty)$. The map $z\mapsto-\delta^{-1}\ln(1-\delta z)$ preserves the upper half-plane. Hence $R=-\delta^{-1}\ln(1-\delta T)$ is holomorphic there and $0\le\operatorname{Im}R\le\pi/\delta$. On $(0,\infty)$ the number $1-\delta T(D)=\lambda^\alpha+(1-\lambda)^\alpha$ is positive for $D\le\frac14$, and for $D=1/(4\cos^2\varphi)>\frac14$, with $0<\varphi<\frac\pi2$, it equals $2^{1-\alpha}\cos(\alpha\varphi)/\cos^\alpha\varphi$, which vanishes only at $\varphi=\pi/(2\alpha)$, that is at $D=D_\star$, and is negative beyond. So $R$ continues across $(0,D_\star)$, and on $(D_\star,\infty)$ its boundary values from above have imaginary part $\pi/\delta$. The function $L(D)=-\delta^{-1}\ln(1-D/D_\star)$ is real on $(-\infty,0)$, and on $(0,\infty)$ its boundary values have the same imaginary part as those of $R$. The zero of $1-\delta T$ at $D_\star$ is simple, so the logarithmic singularities of $R$ and $L$ cancel there. Hence $\mathcal B=R-L$ is holomorphic off $(-\infty,0]$, it vanishes at $0$, and $\operatorname{Im}\mathcal B$ is a bounded harmonic function in the upper half-plane whose boundary values are $0$ on $(0,\infty)$ and $\operatorname{Im}R\ge0$ on $(-\infty,0)$. So $\operatorname{Im}\mathcal B\ge0$. It follows that $\mathcal B$ increases on $(0,\infty)$ and is a complete Bernstein function \cite[Theorem~6.2]{SSV}. It grows like a logarithm, so it has no linear term, and $\sigma(d\tau)=\operatorname{Im}\mathcal B(-\tau+i0)\,d\tau/(\pi\tau)$.
+
+For $\tau>0$ write $\tau=\ell(1+\ell)$ with $\ell>0$. The point $D=-\tau+i0$ corresponds to $\lambda=-\ell+i0$, where $\lambda^\alpha+(1-\lambda)^\alpha=(1+\ell)^\alpha-\ell^\alpha e^{i\pi\delta}$. Therefore
+\[
+ \operatorname{Im}\mathcal B(-\tau+i0)=\frac1\delta\arctan\frac{\ell^\alpha\sin\pi\delta}{(1+\ell)^\alpha-\ell^\alpha\cos\pi\delta}.
+\]
+If $\tau\le\frac18$ then $\frac89\tau\le\ell\le\tau$, the denominator is at most $(9/8)^{5/4}$, the fraction is at most $\ell^\alpha\le\frac18$, and $\sin\pi\delta\ge2\delta$. This gives the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:window}]
+The orders $\alpha\le1$ are in Theorem~\ref{thm:two}, and the failure for the larger orders is Proposition~\ref{prop:wstates} below. Let $\delta=\alpha-1>0$ be small. The GHZ cone is closed, so it suffices to treat states of form~(I) with $c_r>0$ for all $r$: the states of form~(II) are limits of such states. If $\theta=1$ or $k=0$ the state is a product, so let $\theta<1$ and $k>0$. Put $\eta=-\ln\theta$, $w_r=-\ln c_r/\eta$, $x=w(X)$ and $m=k(1-\sqrt\theta)^2$. Then $m\le\frac14$ by Lemma~\ref{lem:det}, and $D_X=k(1-e^{-\eta x})(1-e^{-\eta(1-x)})$.
+
+Let $\varphi_s(x)=1-x^s-(1-x)^s$ as in Section~\ref{sec:light}. The vector $X\mapsto\varphi_s(w(X))$ is the mean of $g_e$ over the set $e$ of parties hit by $s$ independent draws from $w$, so it lies in the GHZ cone. The random set $E_i$ of Lemma~\ref{lem:geom} is the set of parties hit by a Poisson number, of mean $i\eta$, of such draws, and therefore
+\[
+ \mathbb E\,g_{E_i}(X)=\sum_{s\ge2}e^{-i\eta}\frac{(i\eta)^s}{s!}\,\varphi_s(x).
+\]
+By Lemma~\ref{lem:split},
+\[
+ R(D_X)=\mathcal B(D_X)+\frac{D_X}{\delta D_\star}+\sum_{n\ge2}\frac{D_X^n}{n\,\delta D_\star^n},
+\]
+and by Lemma~\ref{lem:geom}
+\[
+ \mathcal B(D_X)=\sum_{i\ge1}\zeta_i\,\mathbb E\,g_{E_i}(X),\qquad\zeta_i=\int_0^\infty\frac{(1-\rho)(1-\rho\theta)}{1-\rho^2\theta}\,\rho^i\,\sigma(d\tau)\ge0,
+\]
+where $\rho=\rho(\tau)$ is the root in that lemma. The term $D_X/(\delta D_\star)$ lies in the cone, since $D_X=k\,\mathbb E\,g_{E_1}(X)$. The last sum has terms of both signs when it is expanded in either of the families $\mathbb E\,g_{E_i}$ and $\varphi_s$, and we show that $\mathcal B(D_X)$ absorbs it. The constants $c,C>0$ below are absolute, and the estimates hold for all small $\delta$. Note that $1/(\delta D_\star^2)\le\pi^4\delta^3$.
+
+\emph{Case $\theta\le\frac12$.} Here $k\le3$. Put $u=\prod_{r\in X}c_r$ and $v=\theta/u$, so that $D_X=k(1-u)(1-v)$. Expanding $(1-u)^n(1-v)^n=\bigl(1+\theta-(u+v)\bigr)^n$, then the powers of $u+v$, and using $uv=\theta$, one finds
+\[
+ (1-u)^n(1-v)^n=\sum_{i=1}^na_{n,i}(1-u^i)(1-v^i),\qquad|a_{n,i}|\le\bigl(2(1+\theta)\bigr)^n\le3^n,
+\]
+where the $a_{n,i}$ depend on $\theta$ only. Since $\mathbb E\,g_{E_i}(X)=(1-u^i)(1-v^i)$, the last sum is
+\[
+ \sum_{i\ge1}\epsilon_i\,\mathbb E\,g_{E_i}(X),\qquad|\epsilon_i|\le\delta^{-1}(3k/D_\star)^{\max(2,i)}.
+\]
+On the other side, if $\tau\le k/(24i)$ then $\rho\ge1-1/(2i)$, so that $\rho^i\ge\frac12$, and the fraction in $\zeta_i$, which equals $\tau\rho/(k(1-\rho^2\theta))$, is at least $\tau/(2k)$. Lemma~\ref{lem:split} therefore gives $\zeta_i\ge c\,k^\alpha i^{-\alpha-1}$. Hence $|\epsilon_i|\le\zeta_i$ for all $i$.
+
+\emph{Case $\theta\ge\frac12$}, so that $\eta\le\ln2$. Write $D(x)=k(1-e^{-\eta x})(1-e^{-\eta(1-x)})$, where $k=m/(1-e^{-\eta/2})^2$, and $f(x)=\sum_{n\ge2}D(x)^n/(n\,\delta D_\star^n)$. For complex $x$ with $|x|\le\frac32$ one has $|D(x)|\le Cm$. So $f$ is holomorphic there, $|f|\le Cm^2/(\delta D_\star^2)$, $f(x)=f(1-x)$, and $f$ has a double zero at $0$. Let $\epsilon'_s$ be the coefficient of $x^s$ in $-xf(x)$. These coefficients add up to $-f(1)=0$, and therefore
+\[
+ \sum_{s\ge2}\epsilon'_s\,\varphi_s(x)=xf(x)+(1-x)f(1-x)=f(x),
+\]
+while $|\epsilon'_s|\le Cm^2(2/3)^s/(\delta D_\star^2)$ by Cauchy's inequality. On the other side $\mathcal B(D_X)=\sum_{s\ge2}\zeta'_s\,\varphi_s(x)$, where $\zeta'_s=\sum_i\zeta_i\,e^{-i\eta}(i\eta)^s/s!$. Let $s\ge3$ and $\tau\le m/(2s)$. The root of Lemma~\ref{lem:geom} decreases in $\tau$, and it equals $e^{-\eta/s}$ at a value of $\tau$ which is at least $k\eta(1-\theta)/s\ge2m/s$; hence $\rho\ge e^{-\eta/s}$. Comparing the sum with an integral one gets $\sum_{i\ge1}\rho^ie^{-i\eta}(i\eta)^s/s!\ge1/(6\eta)$, and the fraction in $\zeta_i$ is at least $\tau\eta/(23m)$. Lemma~\ref{lem:split} gives $\zeta'_s\ge c\,m^\alpha s^{-\alpha-1}$. Hence $|\epsilon'_s|\le\zeta'_s$ for all $s\ge3$, and the coefficient with $s=2$ vanishes because $xf(x)$ has a triple zero at $0$.
+
+In both cases $R(D_X)$ is a sum, with nonnegative coefficients, of vectors of the GHZ cone.
+\end{proof}
+
+It remains to see that the orders cannot go far above $1$. Let \phantomsection\label{n:34}$W_n$ be the W state of $n$ qubits, one for each party.
+
+\begin{proposition}\label{prop:wstates}
+If the vector $S_\alpha(W_n)$ lies in the GHZ cone for infinitely many $n$, then $R_\alpha(x)=\sum_{s\ge2}\kappa_s\varphi_s(x)$ on $[0,1]$ with numbers $\kappa_s\ge0$. There is no such representation for $\alpha=63/50$, nor for $\alpha>(\sqrt{13}-1)/2$. So for these $\alpha$ only finitely many of the vectors $S_\alpha(W_n)$ lie in the cone.
+\end{proposition}
+
+\begin{proof}
+Average a representation $S_\alpha(W_n)=\sum_ed_eg_e$ with $d_e\ge0$ over the permutations of the parties. Since $S_\alpha(W_n)$ takes the value $R_\alpha(m/n)$ on the sets of $m$ parties, this gives $R_\alpha(m/n)=\sum_{s=2}^nd^{(n)}_s\,q^{(n)}_s(m)$ for $0<m<n$, with $d^{(n)}_s\ge0$ and $q^{(n)}_s$ as in Section~\ref{sec:dicke}. For $m=\lfloor n/2\rfloor$ all $q^{(n)}_s(m)$ are at least $\frac12$, so $\sum_sd^{(n)}_s\le2\ln2$. Pass to a sequence of $n$ along which every $d^{(n)}_s$ tends to a limit $\kappa_s$ and $\sum_sd^{(n)}_s$ tends to a limit $t$. If $m/n\to x\in(0,1)$ then $q^{(n)}_s(m)\to\varphi_s(x)$ for each $s$, and $q^{(n)}_s(m)\ge\varphi_s(m/n)$ tends to $1$ as $s\to\infty$, uniformly in $n$. Hence $R_\alpha(x)=t-\sum_s\kappa_s+\sum_s\kappa_s\varphi_s(x)$, and letting $x\to0$ shows that $t=\sum_s\kappa_s$.
+
+Now put $x=(1+y)/2$. Then $\varphi_s(x)=1-2^{1-s}\sum_k\binom s{2k}y^{2k}$, and $R_\alpha(x)=F_\alpha(y^2)$, where $F_\alpha(z)=\sum_jf_jz^j$ is the function of the proof of Lemma~\ref{lem:chi}. Comparing the coefficients of $y^{2k}$, $k\ge1$, we find
+\[
+ -f_k=\sum_{s\ge2}\kappa_s\,2^{1-s}\binom s{2k}.
+\]
+So $f_k\le0$ for all $k\ge1$. But $f_2=\alpha(\alpha^2+\alpha-3)/12$, which is positive for $\alpha>(\sqrt{13}-1)/2$. For $\alpha=63/50$ let $(N_1,\dots,N_{10})$ be
+\[
+ (-1,\,-6440,\,13145,\,-32560,\,56540,\,-84344,\,99999,\,-91964,\,57121,\,-18960).
+\]
+In exact rational arithmetic $\sum_kN_kf_k<0$, while $\sum_kN_k\binom s{2k}\le0$ for every $s\ge2$: this is checked for each $s\le400$, and beyond that the last term outweighs the others, since $\binom s{2k}/\binom s{20}$ decreases in $s$ for $k<10$. So $\sum_kN_kf_k=-\sum_s\kappa_s\,2^{1-s}\sum_kN_k\binom s{2k}\ge0$, a contradiction.
+\end{proof}
+
+For $\alpha=1$ such a representation exists: it is the series for $h$ of Section~\ref{sec:light}. For a fixed number of qubits the vectors can stay in the cone for larger orders. Still, for twenty qubits and $\alpha=13/10$ there is a linear inequality with rational coefficients that holds for all GHZ states and fails for $S_\alpha$ (program \texttt{verify\_paper.py}).
+
+\subsection{How far convexity is from necessary}
+Lemma~\ref{lem:avg} asks for the convexity of $\chi$. The following shows that the inequalities ask for nearly as much.
+
+\begin{proposition}\label{prop:necessary}
+Let $g$ be a twice continuously differentiable function on $(0,1)$, continuous on $[0,1]$, with $g(x)=g(1-x)$ and $g(0)=g(1)=0$, and let $\chi(x)=g(x)/(x(1-x))$. Suppose that $Q(g\circ w)\le0$ for every superbalanced holographic inequality $Q\ge0$ and every weight $w$. Then $\chi\bigl(u/(1+u)\bigr)$ is a convex function of $u\in(0,1)$.
+\end{proposition}
+
+\begin{proof}
+Take the toric inequality with $m=n=2k+1$, its parties forming $\Omega$ as before. Let $0<c<1$, put $y=(1-c)/2$ and $d=y/m$, give the weight $c+d$ to $B_1$ and the weight $d$ to each of the other $2m-1$ parties. Since $c+md=1-y$, a set on the left of the inequality has weight $y$ or $1-y$, so the left side equals $m^2g(y)$. On the right, $B_1\notin A_i^{(k)}B_j^{(k)}$ for $m(k+1)$ pairs $(i,j)$, where the weight is $y-d$, and $B_1$ belongs to it for the other $mk$ pairs, where the weight is $1-y-d$. So
+\[
+ Q(g\circ w)=m\Bigl[(k+1)\bigl(g(y)-g(y-d)\bigr)+k\bigl(g(y)-g(y+d)\bigr)\Bigr]-g(y).
+\]
+As $m\to\infty$, Taylor's theorem shows that this tends to
+\[
+ yg'(y)-\frac{y^2}2\,g''(y)-g(y)=\frac{y^3}2\bigl(2\chi'(y)-(1-y)\,\chi''(y)\bigr).
+\]
+So $(1-y)\chi''(y)\ge2\chi'(y)$ for $0<y<\frac12$, and this says that the second derivative of $\chi(u/(1+u))$ in $u$ is nonnegative.
+\end{proof}
+
+For a symmetric $\chi$ that decreases on $(0,\frac12]$, convexity in $x$ implies the convexity in $u=x/(1-x)$ of the proposition, and the converse fails in general. Closing this gap is the last of the questions of Section~\ref{sec:open}.
+
+\section{States outside the reach of these methods}\label{sec:stop}
+
+The three classes of Theorem~\ref{thm:intro-rev} do not extend in the most obvious ways. In each of the following examples a superbalanced inequality holds strictly, so the state is not covered by any reversal statement; the program \texttt{verify\_paper.py} and the programs of the figures recompute the values.
+
+\emph{Rank three.} The state of Proposition~\ref{prop:rank3} has $-I_3=\ln\frac43$.
+
+\emph{Superpositions of Dicke states.} The state $\frac12\bigl(|0000\rangle+i\sqrt2\,|D_4^2\rangle+|1111\rangle\bigr)$, where $D_4^2$ is the Dicke state with two particles in each of the two levels, is symmetric under permutations of the four qubits. Its one-qubit reduced states are $I/2$, its two-qubit reduced states have three eigenvalues equal to $\frac13$, and $-I_3=\ln\frac{27}{16}$.
+
+\emph{Two fermions.} Put two fermions into four modes with the orbitals given by the columns of the $4\times2$ matrix whose rows are $t_i^\dagger/\sqrt2$, where $t_0=(1,0)$ and $t_{1,2,3}=(1,\sqrt2\,\zeta)/\sqrt3$ with $\zeta$ running through the cube roots of unity. The entropy of a set $X$ of modes is the sum of $h(\nu)$ over the eigenvalues $\nu$ of $\sum_{i\in X}t_it_i^\dagger/2$, and $-I_3=6h\bigl(\tfrac12+\tfrac1{2\sqrt3}\bigr)-4\ln2\approx0.3217$. So the reversal does not hold for two fermions in a passive network.
+
+\emph{Two inputs.} Take the Fourier interferometer on four modes, with matrix entries $i^{ab}/2$ for $0\le a,b\le3$. With one photon in each of the first two input ports, $-I_3\approx0.2962$. With squeezed vacua of equal squeezing $\xi$ in these two ports, $-I_3\approx0.2187$ for $\xi=1$ and $0.4109$ for $\xi=2$ (Figure~\ref{fig:squeezed}). So neither the statement on photon-number inputs nor that on Gaussian inputs extends to two inputs.
+
+\begin{figure}[htbp]
+\centering
+\input{figs/squeezed.tex}
+\caption{The value of $-I_3$ for two squeezed vacua of the same strength $\xi$ in the first two input ports of the four-mode Fourier interferometer.}
+\label{fig:squeezed}
+\end{figure}
+
+\emph{Vacuum and three excitations.} On the six-qubit state $\sqrt{1-p}\,|000000\rangle+\sqrt p\,|D_6^3\rangle$ with $p=0.3$, the five-party inequality \eqref{eq:eight}, the sixth qubit being the purifier, takes the value $Q\approx0.0295>0$ (Figure~\ref{fig:vacuum}).
+
+\begin{figure}[htbp]
+\centering
+\input{figs/vacuum.tex}
+\caption{The value of inequality \eqref{eq:eight} on the state $\sqrt{1-p}\,|000000\rangle+\sqrt p\,|D_6^3\rangle$. The mark is at $p=0.3$.}
+\label{fig:vacuum}
+\end{figure}
+
+\section{Open problems}\label{sec:open}
+
+These questions are not settled by the proofs above. For each of them we name the step that stops.
+
+\begin{question}
+For which pure single-mode inputs $\psi$ is $\chi(x)=g_\psi(x)/(x(1-x))$ convex? It is for the inputs of Theorem~\ref{thm:light}, and no counterexample appeared in 300 random superpositions of up to six photons. The step that stops is that the spectrum of the output of the loss channel has no closed form for a general superposition.
+\end{question}
+
+\begin{question}
+Is every superbalanced holographic inequality reversed on the states $a\,|0\cdots0\rangle+b\,|D\rangle$, where $D$ is the Dicke state of $M$ qubits with two excitations? Numerically $S(m)/(m(M-m))$ is convex for $M\le200$ and $|b|^2=0.05,0.5,0.95$, which gives the reversal by Lemma~\ref{lem:avg}. The argument for two photons stops because the block of the reduced state spanned by no excitation and two excitations has determinant $|b|^4p_0p_2$, where $p_j$ is the probability of $j$ excitations in $X$, and for finite $M$ this is not the square $(|b|^2p_1/2)^2$.
+\end{question}
+
+\begin{question}
+What is the largest number $\alpha_0$ for which Theorem~\ref{thm:window} holds? It is larger than $1$ and smaller than $63/50$. The proof gives no useful value. The step that stops is that it absorbs the part of $R_\alpha$ coming from the singularity at $D_\star$ into the coefficients of the complete Bernstein part by estimates that are far from sharp. For the W states alone one asks for which $\alpha$ the function $R_\alpha$ has the form of Proposition~\ref{prop:wstates}.
+\end{question}
+
+\begin{question}
+Which linear inequalities hold for all pure states whose reduced states have rank at most three? By Proposition~\ref{prop:rank3} no nonzero superbalanced holographic inequality holds there in reverse. The proofs of Section~\ref{sec:two} start from the description of the states of rank two as points of the secant variety \cite{LM,Raicu}, and we know no such description for rank three.
+\end{question}
+
+\begin{question}
+For which symmetric functions $g$ with $g(0)=g(1)=0$ do all superbalanced holographic inequalities satisfy $Q(g\circ w)\le0$ for all weights? Lemma~\ref{lem:avg} shows that convexity of $\chi$ suffices, and Proposition~\ref{prop:necessary} that convexity in $x/(1-x)$ on $(0,1)$ is necessary. The step that stops is that the toric inequalities with one heavy party test $\chi$ only in the second way, and we do not know inequalities whose limits test the first.
+\end{question}
+
+\section*{Code and data availability}
+
+The programs that check the statements of the paper numerically and that produce the figures, with their output, are at \url{https://github.com/yspennstate/holographic-inequalities-rank-two}. The figures contain their data. The list of five-party inequalities is that of \cite{HC}. The six-party catalogue is that of \cite{HECdata} at commit \texttt{695490ac7799}; it is read by \texttt{code/catalogue\_check.py} and not copied here. The six-party inequalities of \cite{HHJ} are read by \texttt{code/hhj\_fig.py} from the ancillary files of that paper. The inequalities in the proof of Proposition~\ref{prop:wstates} are checked in exact arithmetic by \texttt{code/wstate\_certificate.py}, and the steps of the proof of Theorem~\ref{thm:window} are tested numerically by \texttt{code/window\_checks.py}. A shared research memory, Math Brain, is at \url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\begingroup\large
+\section*{Declaration of generative AI and AI-assisted technologies}
+\endgroup
+
+This paper is part of a broader research project on AI systems proving mathematical problems. Claude Sonnet 5.6 (Anthropic), an AI system, wrote the proofs, the programs and the text. The work rests on the graph description of holographic entropies of Bao, Nezami, Ooguri, Stoica, Sully and Walter~\cite{BNOSSW} and on the study of superbalance by He, Hubeny and Rangamani~\cite{HHR}. The majorization test was proposed by Grimaldi, Headrick and Hubeny~\cite{GHH}. The normal forms of the states of rank two come from the secant varieties studied by Landsberg and Manivel~\cite{LM} and by Raicu~\cite{Raicu}. The theory of complete Bernstein functions is used as presented by Schilling, Song and Vondra\v cek~\cite{SSV}. Other instances of Claude Sonnet 5.6, separate from the one that wrote the paper, reviewed the proofs. The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+
+\bibitem{AL} J. A. Adell, A. Lekuona, and Y. Yu, \emph{Sharp bounds on the entropy of the Poisson law and related quantities}, IEEE Trans. Inform. Theory \textbf{56} (2010), 2299--2306, \href{https://arxiv.org/abs/1001.2897}{arXiv:1001.2897}.
+
+\bibitem{BKCMR} V. Balasubramanian, M. J. Kang, C. Cummings, C. Murdia, and S. F. Ross, \emph{Purely GHZ-like entanglement is forbidden in holography}, Phys. Rev. Lett. \textbf{136} (2026), 031602, \href{https://arxiv.org/abs/2509.03621}{arXiv:2509.03621}.
+
+\bibitem{BFN} N. Bao, K. Furuya, and J. Naskar, \emph{Towards a complete classification of holographic entropy inequalities}, J. High Energy Phys. \textbf{2025}, no.~3, 117, \href{https://arxiv.org/abs/2409.17317}{arXiv:2409.17317}.
+
+\bibitem{BNOSSW} N. Bao, S. Nezami, H. Ooguri, B. Stoica, J. Sully, and M. Walter, \emph{The holographic entropy cone}, J. High Energy Phys. \textbf{2015}, no.~9, 130, \href{https://arxiv.org/abs/1505.07839}{arXiv:1505.07839}.
+
+\bibitem{CFWX} B. Czech, Y. Feng, X. Wu, and M. Xie, \emph{Holographic entropy inequalities pass the majorization test}, SciPost Phys. \textbf{21} (2026), 048, \href{https://arxiv.org/abs/2601.09989}{arXiv:2601.09989}.
+
+\bibitem{CLY} B. Czech, Y. Liu, and B. Yu, \emph{Two infinite families of facets of the holographic entropy cone}, SciPost Phys. \textbf{17} (2024), 084, \href{https://arxiv.org/abs/2401.13029}{arXiv:2401.13029}.
+
+\bibitem{CS} B. Czech and S. Shuai, \emph{Holographic cone of average entropies}, Commun. Phys. \textbf{5} (2022), 244, \href{https://arxiv.org/abs/2112.00763}{arXiv:2112.00763}.
+
+\bibitem{CSWZ} B. Czech, S. Shuai, Y. Wang, and D. Zhang, \emph{Holographic entropy inequalities and the topology of entanglement wedge nesting}, Phys. Rev. D \textbf{109} (2024), L101903, \href{https://arxiv.org/abs/2309.15145}{arXiv:2309.15145}.
+
+\bibitem{Dicke} R. H. Dicke, \emph{Coherence in spontaneous radiation processes}, Phys. Rev. \textbf{93} (1954), 99--110.
+
+\bibitem{GHrev} G. Grimaldi and M. Headrick, \emph{Holographic entropy inequalities \& typical states}, \href{https://arxiv.org/abs/2610.33905}{arXiv:2610.33905}.
+
+\bibitem{GHH} G. Grimaldi, M. Headrick, and V. E. Hubeny, \emph{A new characterization of the holographic entropy cone}, SciPost Phys. \textbf{20} (2026), 122, \href{https://arxiv.org/abs/2508.21823}{arXiv:2508.21823}.
+
+\bibitem{GHHS} G. Grimaldi, M. Headrick, V. E. Hubeny, and P. Shteyner, \emph{Combinatorial properties of holographic entropy inequalities}, \href{https://arxiv.org/abs/2601.09987}{arXiv:2601.09987}.
+
+\bibitem{GGHS} G. Grimaldi, M. Headrick, V. E. Hubeny, and P. Shteyner, \emph{Real contraction maps and holographic entropy inequalities}, \href{https://arxiv.org/abs/2612.19239}{arXiv:2612.19239}.
+
+\bibitem{HHM} P. Hayden, M. Headrick, and A. Maloney, \emph{Holographic mutual information is monogamous}, Phys. Rev. D \textbf{87} (2013), 046003, \href{https://arxiv.org/abs/1107.2940}{arXiv:1107.2940}.
+
+\bibitem{HHR} T. He, V. E. Hubeny, and M. Rangamani, \emph{Superbalance of holographic entropy inequalities}, J. High Energy Phys. \textbf{2020}, no.~7, 245, \href{https://arxiv.org/abs/2002.04558}{arXiv:2002.04558}.
+
+\bibitem{HC} S. Hern\'andez-Cuenca, \emph{The holographic entropy cone for five regions}, Phys. Rev. D \textbf{100} (2019), 026004, \href{https://arxiv.org/abs/1903.09148}{arXiv:1903.09148}.
+
+\bibitem{HECdata} S. Hern\'andez-Cuenca, \emph{Holographic entropy cone}, public database, \url{https://github.com/SergioHC95/Holographic-Entropy-Cone}, commit \texttt{695490ac7799}, 2026.
+
+\bibitem{HHJ} S. Hern\'andez-Cuenca, V. E. Hubeny, and F. Jia, \emph{Holographic entropy inequalities and multipartite entanglement}, J. High Energy Phys. \textbf{2024}, no.~8, 238, \href{https://arxiv.org/abs/2309.06296}{arXiv:2309.06296}.
+
+\bibitem{HL} V. E. Hubeny and Y. Liu, \emph{Tripartite form universality in holographic entropy inequalities}, \href{https://arxiv.org/abs/2609.22504}{arXiv:2609.22504}.
+
+\bibitem{JM} R. Jozsa and G. Mitchison, \emph{Symmetric polynomials in information theory: entropy and subentropy}, J. Math. Phys. \textbf{56} (2015), 062201, \href{https://arxiv.org/abs/1404.7694}{arXiv:1404.7694}.
+
+\bibitem{JC} X.-X. Ju and B. Czech, \emph{Not all holographic entropy inequalities are free of area law ultraviolet divergences}, \href{https://arxiv.org/abs/2611.21726}{arXiv:2611.21726}.
+
+\bibitem{LM} J. M. Landsberg and L. Manivel, \emph{On the ideals of secant varieties of Segre varieties}, Found. Comput. Math. \textbf{4} (2004), 397--422.
+
+\bibitem{LMRW} N. Linden, F. Mat\'u\v s, M. B. Ruskai, and A. Winter, \emph{The quantum entropy cone of stabiliser states}, in: 8th Conference on the Theory of Quantum Computation, Communication and Cryptography (TQC 2013), LIPIcs \textbf{22}, 2013, pp.~270--284, \href{https://arxiv.org/abs/1302.5453}{arXiv:1302.5453}.
+
+\bibitem{LMW} N. Linden, M. Mosonyi, and A. Winter, \emph{The structure of R\'enyi entropic inequalities}, Proc. R. Soc. A \textbf{469} (2013), 20120737, \href{https://arxiv.org/abs/1212.0248}{arXiv:1212.0248}.
+
+\bibitem{MS} W. Munizzi and H. J. Schnitzer, \emph{Entropy cones and entanglement evolution for Dicke states}, Phys. Rev. A \textbf{109} (2024), 012405, \href{https://arxiv.org/abs/2306.13146}{arXiv:2306.13146}.
+
+\bibitem{Raicu} C. Raicu, \emph{Secant varieties of Segre--Veronese varieties}, Algebra Number Theory \textbf{6} (2012), 1817--1868, \href{https://arxiv.org/abs/1011.5867}{arXiv:1011.5867}.
+
+\bibitem{RR} M. Rangamani and M. Rota, \emph{Entanglement structures in qubit systems}, J. Phys. A \textbf{48} (2015), 385301, \href{https://arxiv.org/abs/1505.03696}{arXiv:1505.03696}.
+
+\bibitem{Rasa} I. Ra\c{s}a, \emph{Complete monotonicity of some entropies}, Period. Math. Hungar. \textbf{75} (2017), 159--166, \href{https://arxiv.org/abs/1606.05520}{arXiv:1606.05520}.
+
+\bibitem{Rota} M. Rota, \emph{Tripartite information of highly entangled states}, J. High Energy Phys. \textbf{2016}, no.~4, 075, \href{https://arxiv.org/abs/1512.03751}{arXiv:1512.03751}.
+
+\bibitem{RT} S. Ryu and T. Takayanagi, \emph{Holographic derivation of entanglement entropy from the anti-de Sitter space/conformal field theory correspondence}, Phys. Rev. Lett. \textbf{96} (2006), 181602, \href{https://arxiv.org/abs/hep-th/0603001}{arXiv:hep-th/0603001}.
+
+\bibitem{SSV} R. L. Schilling, R. Song, and Z. Vondra\v cek, \emph{Bernstein functions: theory and applications}, 2nd ed., De Gruyter, Berlin, 2012.
+
+\bibitem{Sch} H. J. Schnitzer, \emph{The entropy cones of $W_N$ and $W_N^d$ states}, \href{https://arxiv.org/abs/2204.04532}{arXiv:2204.04532}.
+
+\bibitem{SS} M. Shaked and J. G. Shanthikumar, \emph{Stochastic orders}, Springer, New York, 2007.
+
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026, \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{SZYZ} W. Song, J. Zhou, M. Yang, J.-L. Zhao, D.-C. Li, L.-H. Zhang, and Z.-L. Cao, \emph{Polygamy relation for the R\'enyi-$\alpha$ entanglement of assistance in multi-qubit systems}, Quantum Inf. Process. \textbf{18} (2019), 26, \href{https://arxiv.org/abs/1703.02858}{arXiv:1703.02858}.
+
+\bibitem{Weedbrook} C. Weedbrook, S. Pirandola, R. Garc\'ia-Patr\'on, N. J. Cerf, T. C. Ralph, J. H. Shapiro, and S. Lloyd, \emph{Gaussian quantum information}, Rev. Mod. Phys. \textbf{84} (2012), 621--669.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{app:not}
+
+Symbols used only inside one proof are not listed.
+\renewcommand{\arraystretch}{1.3}
+
+\ifdefined\pdflinkmargin\pdflinkmargin=0pt\relax\fi\begingroup\small
+\begin{longtable}{@{}p{0.2\textwidth}p{0.53\textwidth}p{0.07\textwidth}@{\ \ }p{0.1\textwidth}@{}}
+Symbol & Meaning & Section & Page\\\hline
+\endhead
+$S(X)$ & von Neumann entropy of the reduced state of the set of parties $X$ & \ref{sec:intro} & \pageref{n:1}\\
+$\Omega$, $A_i$, $O$ & the parties of a pure state; $O$ is the purifier & \ref{sec:intro} & \pageref{n:2}\\
+$Q(S)$; $\alpha_i$, $L_i$; $\beta_j$, $R_j$ & the inequality $Q(S)\ge0$ of \eqref{eq:Q}, with its coefficients and sets & \ref{sec:intro} & \pageref{n:2}\\
+$S_\alpha$, $T_q$ & R\'enyi and Tsallis entropy vectors of a pure state & \ref{sec:intro} & \pageref{n:26}\\
+$G$, $S_G(X)$ & graph model, smallest cut between the boundary vertices of $X$ and the others & \ref{sec:setting} & \pageref{n:3}\\
+$g_e$ & entropy vector, in units of $\ln2$, of the GHZ state of the parties of $e$: it is $1$ at $X$ if $X$ splits $e$, and $0$ otherwise & \ref{sec:setting} & \pageref{n:4}\\
+GHZ cone & nonnegative combinations of the vectors $g_e$ & \ref{sec:setting} & \pageref{n:4}\\
+$Q(g)$ & value of $Q$ on a function $g$ of sets of parties & \ref{sec:setting} & \pageref{n:5}\\
+$p$, $q$, $r$, $s$ & parties; $q$ is also the order of a Tsallis entropy & \ref{sec:holo} & \pageref{n:6}\\
+$w$, $w(V)$, $x$, $w_r$ & weight on $\Omega$, weight of the set $V$; $x$ stands for $w(X)$ & \ref{sec:holo}, \ref{sec:light} & \pageref{n:6}\\
+$V_qL$ & the one of $L$ and $\Omega\setminus L$ that contains $q$ & \ref{sec:holo} & \pageref{n:6}\\
+$\mu_{pq}$, $\nu_{pq}$ & measures on $[0,1]$ made from the two sides of $Q$ & \ref{sec:holo} & \pageref{n:7}\\
+$G_\varepsilon$, $V_0$ & the graph of the gadget in the proof of Theorem~\ref{thm:restr}, and its internal vertices & \ref{sec:holo} & \pageref{n:27}\\
+$Q_e$ & restriction of $Q$ to the set of parties $e$ & \ref{sec:holo} & \pageref{n:10}\\
+$Q_{pq}$ & sum of the terms of $Q$ whose set contains exactly one of $p$ and $q$ & \ref{sec:holo} & \pageref{n:8}\\
+$g\circ w$, $\chi$ & the vector with entries $g(w(X))$, and the function $g(x)/(x(1-x))$ & \ref{sec:holo} & \pageref{n:9}\\
+$I_K$, $I_3$, $q_K$, $R$-balanced & information quantity of $K$ (three parties: $I_3$), its coefficient in $Q$, and the property $q_K=0$ for $|K|\le R$ & \ref{sec:holo} & \pageref{n:11}\\
+$\psi$, $\Phi$, $\Phi'$ & pure state and the product states in its normal forms & \ref{sec:two} & \pageref{n:12}\\
+$\rho_X$, $\lambda_X$, $D_X$ & reduced state of $X$, its smaller eigenvalue, $\lambda_X(1-\lambda_X)$ & \ref{sec:two} & \pageref{n:28}\\
+$c_r$, $\theta$, $k$ & $|\langle\phi_r|\phi'_r\rangle|^2$, $\prod_rc_r$ and $|ab|^2$ in form (I) & \ref{sec:two} & \pageref{n:29}\\
+$\beta$ & $\sum_r|b_r|^2$ in form (II) & \ref{sec:two} & \pageref{n:30}\\
+$E(s)$ & random set of parties used in the integral formula & \ref{sec:two} & \pageref{n:13}\\
+$\tau$, $\rho$, $E_i$ & positive parameter, the root of $(1-\rho)(1-\rho\theta)=\tau\rho/k$, random sets of Lemma~\ref{lem:geom} & \ref{sec:two} & \pageref{n:14}\\
+$h$ & binary entropy $-t\ln t-(1-t)\ln(1-t)$ & \ref{sec:two} & \pageref{n:15}\\
+$D_k$, $M$, $d$, $k_c$ & Dicke state of $M$ particles with $d$ levels, with $k_c$ particles in level $c$ & \ref{sec:dicke} & \pageref{n:16}\\
+$M_r$, $m_X$ & number of particles held by the party $r$, by the set $X$ & \ref{sec:dicke} & \pageref{n:16}\\
+$q_s(m)$, $q_s^{(n)}$ & probability that a random set of $s$ particles meets a fixed set of $m$ particles and its complement; $q_s^{(n)}$ has $n$ particles in all & \ref{sec:dicke} & \pageref{n:17}\\
+$\gamma_s(k)$, $c_s$ & coefficients of Lemma~\ref{lem:binom}, and of the Dicke and single-mode expansions & \ref{sec:dicke}, \ref{sec:light} & \pageref{n:17}\\
+$U$, $b^\dagger$, $I_r$ & unitary of the network, creation operator of the occupied input mode, output modes of the party $r$ & \ref{sec:light} & \pageref{n:18}\\
+$g_\psi(x)$ & entropy of the output of the pure-loss channel with transmissivity $x$ & \ref{sec:light} & \pageref{n:18}\\
+$\xi$ & squeezing parameter & \ref{sec:light} & \pageref{n:25}\\
+$R_\alpha$, $T_q$, $\alpha$ & R\'enyi entropy of order $\alpha$ and Tsallis entropy of order $q$ of the spectrum $(\lambda,1-\lambda)$ & \ref{sec:renyi} & \pageref{n:20}\\
+$F$, $\tilde\chi$ & $R_\alpha$ or $T_q$, and the function $F(\lambda)/(\lambda(1-\lambda))$ & \ref{sec:renyi} & \pageref{n:20}\\
+$A_i^{(j)}$, $B_i^{(j)}$ & $j$ consecutive parties in the toric inequalities & \ref{sec:renyi} & \pageref{n:31}\\
+$\eta$, $D(x)$, $\lambda(x)$ & $-\ln\theta$; determinant and eigenvalue as functions of the weight & \ref{sec:renyi} & \pageref{n:21}\\
+$\varphi_s$ & the function $1-x^s-(1-x)^s$ of $x$ & \ref{sec:light}, \ref{sec:renyi} & \pageref{n:32}\\
+$P$, $F_\alpha$, $f_j$ & the two functions of the proof of Lemma~\ref{lem:chi} and the coefficients of $F_\alpha$ & \ref{sec:renyi} & \pageref{n:36}\\
+$\alpha_0$ & the order of Theorem~\ref{thm:window} & \ref{sec:intro} & \pageref{n:35}\\
+$\delta$, $D_\star$ & $\alpha-1$, and the zero of $\lambda^\alpha+(1-\lambda)^\alpha$ as a function of $D$ & \ref{sec:window} & \pageref{n:33}\\
+$\mathcal B$, $\sigma$ & the complete Bernstein part of $R_\alpha$ and its measure & \ref{sec:window} & \pageref{n:37}\\
+$W_n$ & W state of $n$ qubits, one for each party & \ref{sec:window} & \pageref{n:34}\\
+\hline
+\end{longtable}
+\endgroup
+
+\end{document}

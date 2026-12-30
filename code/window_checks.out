@@ -1,0 +1,12 @@
+split: largest relative difference between B and its integral 5.6920388867188395e-08
+sampling identity: ok
+basis change y^n = sum a_i g_i with |a_i| <= (2(1+theta))^n: ok
+expansion of the second part in the sampling basis: ok
+lower bounds for K and for the Poisson sum: ok
+five parties, alpha=1.001: 0 of 1500 random states outside the GHZ cone
+five parties, alpha=1.1: 0 of 1500 random states outside the GHZ cone
+five parties, alpha=1.2: 0 of 1500 random states outside the GHZ cone
+five parties, alpha=1.25: 0 of 1500 random states outside the GHZ cone
+five parties, alpha=1.35: 0 of 1500 random states outside the GHZ cone
+five parties, alpha=1.6: 496 of 1500 random states outside the GHZ cone
+five parties, alpha=2.0: 827 of 1500 random states outside the GHZ cone

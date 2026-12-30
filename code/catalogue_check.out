@@ -1,0 +1,5 @@
+inequalities 88161 largest coefficient 26
+superbalanced 88160 others 1
+superbalanced with a positive GHZ value 0 largest value 0
+superbalanced lacking a negative four-party value for some party 0
+  not superbalanced: [([1], 1), ([2], 1), ([1, 2], -1)]

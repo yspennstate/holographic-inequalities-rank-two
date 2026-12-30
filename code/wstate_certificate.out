@@ -1,0 +1,4 @@
+sum_k N_k f_k = -0.723671221419871
+largest sum_k N_k binom(s, 2k) for 2 <= s <= 400: -1
+others / last term at s = 400: 0.007892373434719994
+so there is no representation at alpha = 63/50

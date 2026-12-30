@@ -1,0 +1,34 @@
+ok    Poisson sets: the identity for D/(D + p(p+1))    largest error 1.1e-16
+ok    independent sets: the identity for D/(D + tau)    largest error 2.2e-16
+ok    integral representations of h and of the Tsallis entropies    largest error 6.3e-09
+ok    W states of three and four qubits: the weights    largest error 5.6e-16
+ok    four-qubit W state: S(A) and S(AB) from the weights    largest error 5.6e-16
+ok    a|0> + b|2>, beta = 0.10: -g'' = W(x) + W(1 - x)    largest error 3.9e-07
+ok    a|0> + b|2>, beta = 0.10: all coefficients of W positive, W(0) >= 2 beta (1 - ln 2)    W(0) = 0.3012
+ok    a|0> + b|2>, beta = 0.10: g = sum of c_s (1 - x^s - (1-x)^s)    largest error 2.0e-08
+ok    a|0> + b|2>, beta = 0.50: -g'' = W(x) + W(1 - x)    largest error 1.7e-06
+ok    a|0> + b|2>, beta = 0.50: all coefficients of W positive, W(0) >= 2 beta (1 - ln 2)    W(0) = 0.6024
+ok    a|0> + b|2>, beta = 0.50: g = sum of c_s (1 - x^s - (1-x)^s)    largest error 5.6e-08
+ok    a|0> + b|2>, beta = 0.95: -g'' = W(x) + W(1 - x)    largest error 3.2e-06
+ok    a|0> + b|2>, beta = 0.95: all coefficients of W positive, W(0) >= 2 beta (1 - ln 2)    W(0) = 0.6210
+ok    a|0> + b|2>, beta = 0.95: g = sum of c_s (1 - x^s - (1-x)^s)    largest error 1.1e-08
+ok    six parties, input sqrt(0.7)|1> + sqrt(0.3)|6>: 4 S2 - S1 - 3 S3 < 0    S1 0.851697 S2 1.213058 S3 1.335934 value -0.007268
+ok    six parties: the same combination is >= 0 on every symmetrized GHZ vector    0.0000 0.0000 0.0667 0.1667 0.0000
+ok    input sqrt(0.7)|1> + sqrt(0.3)|6>: chi has no negative second difference    smallest 6.7e-06
+ok    the five Dicke states of the figure: E(m)/(m(12-m)) is convex    smallest second difference 3.0e-04
+ok    z_q z_r z_s = g_pqrs - (g_qr + g_qs + g_rs)/2    
+ok    I_K of the GHZ vector of O, q, r, s is 1 for K inside {q, r, s} and 0 otherwise    
+ok    toric inequality 3 x 3 is superbalanced    
+ok    toric inequality 5 x 5 is superbalanced    
+ok    toric inequality 7 x 7 is superbalanced    
+ok    Renyi series, m = 3: sin(pi d) B(8, a)/(pi 2^a) >= 0.0116 d >= c^4/4    
+ok    Renyi series: B(2m+6, a)/B(2m+2, a) >= 0.57 >= c^2 and c <= 3 d^2    
+ok    300 random single-mode inputs: chi has no negative second difference    smallest 1.1e-05
+ok    a|0...0> + b|D_M^2>, M <= 200: S(m)/(m(M-m)) is convex    smallest relative 4.1e-05
+ok    uniform W state of 20 parties, Renyi order 13/10: outside the GHZ cone    separating value 4.079e-06
+ok    rank-three path: -I3 is h(p) + 2(1-p) ln 2 - 2 h((1-p)/2)    6.7e-16
+ok    rank-three path: the end value is ln(4/3)    0.287682
+ok    vacuum plus three excitations breaks the reversal of the inequality five 8    0.029533
+ok    toric inequality with one heavy party: closed form    1.2e-14
+ok    toric inequality with one heavy party: the limit y g' - y^2 g''/2 - g    2.8e-07
+0 checks failed

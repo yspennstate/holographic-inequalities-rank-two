@@ -1,0 +1,9 @@
+ok   ln C(M,m) = sum of gamma(s,M) q_s(m) for M <= 30  largest error 4.2e-67
+ok   Dicke: S(m) = sum of (gamma(s,M) - sum gamma(s,k_c)) q_s(m)  52 states, largest error 1.5e-70
+ok   Dicke with two or more levels: every weight is positive  smallest 1.223e-02
+ok   gamma(s,k)/k is nondecreasing, strictly from k = s-1 on, and below 1/(s(s-1))
+ok   Dicke: entropies of the state vector = sum with the explicit weights  largest error 2.2e-16
+ok   photons: weights n/(s(s-1)) - gamma(s,n) are positive
+ok   photons: H(Bin(n,x)) = sum of weights times (1 - x^s - (1-x)^s)  largest error 4.4e-16
+ok   photons are the limit of Dicke states with occupations (n, M-n)
+0 checks failed
